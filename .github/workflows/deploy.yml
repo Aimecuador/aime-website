@@ -1,32 +1,100 @@
+name: Publicar web oficial de AIME
 on:
   push:
-    branches:
-      - main
-name: 🚀 Deploy website on push
-jobs:
-  web-deploy:
-    name: 🎉 Deploy
-    runs-on: ubuntu-latest
-    steps:
-      - name: 🚚 Get latest code
-        uses: actions/checkout@v4
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # 00:17 de Ecuador continental, todos los días.
+    - cron: '17 5 * * *'
+  workflow_dispatch:
 
-      - name: Use Node.js 22
-        uses: actions/setup-node@v2
+permissions:
+  contents: read
+
+concurrency:
+  group: aime-oficial-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:oficial
+      - run: php -l dist/auth/callback.php
+      - run: php -n tests/acceso.php
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: sitio-oficial
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
 
-      - name: 🔨 Build Project
+  publicar:
+    needs: comprobar
+    if: >-
+      github.repository == 'Aimecuador/aime-website' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    environment:
+      name: produccion
+      url: https://www.aimecuador.org/
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: sitio-oficial
+          path: dist/
+          digest-mismatch: error
+      - name: Verificar cuenta, destino y versión de main
+        env:
+          FTP_USER: ${{ secrets.USER }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          npm install
-          npm run build
-
-      - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+          if [[ "$FTP_USER" != "deploy@aimecuador.org" ]]; then
+            echo "::error::La cuenta de publicación no coincide con la de la web oficial."
+            exit 1
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')" = "$GITHUB_SHA"
+          test -s dist/index.html
+          test ! -e dist/.htaccess
+          test -s dist/admin/index.html
+          test -s dist/admin/.htaccess
+          test -s dist/auth/.htaccess
+          test -s dist/uploads/.htaccess
+          grep -Fxq '  branch: main' dist/admin/config.yml
+          grep -Fxq '  base_url: https://www.aimecuador.org' dist/admin/config.yml
+          grep -Fq "const EDITOR_HOST = 'www.aimecuador.org';" dist/auth/callback.php
+          grep -Fq 'aime-decap-produccion.ini' dist/auth/callback.php
+          test -z "$(find dist -iname '*.ini' -print -quit)"
+      - name: Publicar por FTPS sin reemplazar las reglas de cPanel
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.SERVER }}
           username: ${{ secrets.USER }}
           password: ${{ secrets.PASSWORD }}
           protocol: ftps
           port: 21
+          security: strict
           local-dir: ./dist/
+          server-dir: ./
+          state-name: .aime-oficial-sync.json
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/*.ini

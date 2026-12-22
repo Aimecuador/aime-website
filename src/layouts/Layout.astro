@@ -1,5 +1,7 @@
 ---
 import '@/styles/globals.css'
+import { leerSeccion } from '@/lib/publicaciones'
+const contacto = await leerSeccion('contacto')
 import Header from '@/components/Header'
 import Footer from '@/components/Footer.astro'
 import '@fontsource-variable/open-sans'
@@ -96,7 +98,7 @@ const {
     <ClientRouter />
   </head>
   <body>
-    <Header client:load />
+    <Header whatsapp={contacto.whatsapp} client:load />
     <FirstSection>
       <slot />
     </FirstSection>
@@ -115,6 +117,8 @@ const {
     font-family: 'Open Sans Variable', sans-serif;
     scroll-behavior: smooth;
   }
+
+  [hidden] { display: none !important; }
 
   .modal-backdrop {
     position: fixed;

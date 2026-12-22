@@ -13,7 +13,7 @@ Options -Indexes
 # ----------------------------------------------------------------------
 # Proteger archivos sensibles
 # ----------------------------------------------------------------------
-<FilesMatch "\.(env|json|log|md|lock|gitignore|gitattributes|gitkeep|xml|yml)$">
+<FilesMatch "\.(env|ini|json|log|md|lock|gitignore|gitattributes|gitkeep|xml|yml)$">
   Order allow,deny
   Deny from all
 </FilesMatch>
@@ -32,6 +32,9 @@ Options -Indexes
   Header set X-Frame-Options "SAMEORIGIN"
   Header set X-XSS-Protection "1; mode=block"
   Header always set Referrer-Policy "no-referrer-when-downgrade"
+  <Files "callback.php">
+    Header always set Referrer-Policy "no-referrer"
+  </Files>
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
   Header set Cross-Origin-Resource-Policy "same-origin"
 </IfModule>
@@ -39,7 +42,7 @@ Options -Indexes
 # ----------------------------------------------------------------------
 # Bloquear rutas comunes de CMS y escaneos maliciosos
 # ----------------------------------------------------------------------
-RedirectMatch 403 ^/(wp-admin|wp-login|xmlrpc\.php|administrator|admin|cpanel|phpmyadmin|setup|server-status|webmail|webdav|\.git|\.svn|\.env)
+RedirectMatch 403 ^/(wp-admin|wp-login|xmlrpc\.php|administrator|cpanel|phpmyadmin|setup|server-status|webmail|webdav|\.git|\.svn|\.env)
 
 # ----------------------------------------------------------------------
 # Bloquear bots maliciosos conocidos (user-agents)

@@ -1,9 +1,11 @@
 ---
 import WhatsAppIcon from './icons/whatsapp'
+import { leerSeccion } from '@/lib/publicaciones'
+const contacto = await leerSeccion('contacto')
 ---
 
 <a
-  href="https://wa.me/593968204060"
+  hidden={!contacto.whatsapp} href={contacto.whatsapp ? 'https://wa.me/' + contacto.whatsapp : undefined}
   target="_blank"
   rel="noopener noreferrer"
   class={`fixed bottom-4 right-5 z-50 flex items-center justify-center size-11 sm:size-12 bg-[#25D366] rounded-full shadow-lg transform transition-all duration-300 hover:scale-110 animate-fade-left animate-delay-1000`}

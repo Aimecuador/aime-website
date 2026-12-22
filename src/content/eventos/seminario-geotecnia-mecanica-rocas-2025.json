@@ -1,0 +1,29 @@
+{
+  "id": "seminario-geotecnia-mecanica-rocas-2025",
+  "titulo": "II Seminario de Geotecnia y Mecánica de Rocas - 2025",
+  "lugar": "Quito, Ecuador",
+  "descripcion": "El II Seminario de Geotecnia y Mecánica de Rocas reunió a autoridades del sector minero, expertos nacionales e internacionales, representantes estatales, gerentes de empresas, instituciones académicas y estudiantes para compartir conocimientos y experiencias sobre los avances más recientes en estabilidad de taludes, diseño de túneles e innovación geotécnica aplicada a la minería. Este evento se consolidó como un espacio clave para la formación técnica, la colaboración interinstitucional y el fortalecimiento del desarrollo sostenible del sector minero en el país y la región.",
+  "imagen": "/images/eventos/ii-seminario-de-geotecnia-y-mecanica-de-rocas-2025.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "11-14 Febrero, 2025",
+    "orden": 1,
+    "imagenTarjeta": "/images/eventos/cards/ii-seminario-de-geotecnia-y-mecanica-de-rocas-2025.webp",
+    "destacados": [
+      "Conferencias magistrales a cargo de especialistas internacionales",
+      "Paneles de discusión técnica",
+      "Networking entre profesionales del sector",
+      "Participación activa de estudiantes y jóvenes profesionales"
+    ],
+    "objetivo": "Fomentar el intercambio de conocimientos, promover buenas prácticas en ingeniería geotécnica y contribuir al desarrollo de una minería segura, eficiente e innovadora.",
+    "impacto": "El evento reforzará la importancia de la geotecnia y la mecánica de rocas como pilares para el desarrollo minero sostenible, destacando el compromiso del sector con la innovación y la mejora continua.",
+    "tematicas": [
+      "Estabilidad de taludes",
+      "Diseño de túneles",
+      "Técnicas de monitoreo",
+      "Avances en modelación geotécnica"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "be368a6c-a1ee-43ca-9cdd-2b75dcd90439",
+  "titulo": "EVENTO PRUEBA",
+  "lugar": "QUITO, SANTA RITA",
+  "descripcion": "Este es un evento de Prueba",
+  "imagen": "/uploads/6bd74cf5-86e9-46c7-a4d3-8b07cb4ddee1.jpg",
+  "qr": "/uploads/screenshot-2026-11-24-142206.png",
+  "inicio": "2026-12-22T00:54:00.000-05:00",
+  "fin": "2026-12-23T00:52:00.000-05:00",
+  "publicar": "2026-12-22T00:52:00.000-05:00",
+  "retirar": "2026-12-22T01:02:00.000-05:00",
+  "cierre": "2026-12-22T01:02:00.000-05:00",
+  "destacado": true,
+  "aprobado": true,
+  "oculto": true,
+  "archivado": true,
+  "memoria": {
+    "destacados": [],
+    "tematicas": [],
+    "temas": [],
+    "ejes": [],
+    "pilares": [],
+    "resultados": [],
+    "equipo": [],
+    "participantes": []
+  }
+}

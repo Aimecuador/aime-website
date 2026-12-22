@@ -1,0 +1,29 @@
+---
+import ButtonLink from '@/components/ui/ButtonLink.astro'
+import { ArrowLeft } from 'lucide-react'
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout
+  title="Noticia | AIME"
+  description="Publicaciones de la Asociación de Ingenieros de Minas del Ecuador."
+>
+  <main class="container py-12">
+    <div class="mb-8">
+      <ButtonLink href="/blog/" data-astro-reload variant="ghost" class="group"
+        ><ArrowLeft
+          className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1"
+        /> Volver al blog</ButtonLink>
+    </div>
+    <p>Noticia no disponible.</p>
+  </main>
+</Layout>
+
+<script is:inline data-astro-rerun>
+  {
+    const id = new URLSearchParams(location.search).get('id')
+    if (id && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) {
+      location.replace('/blog/' + id.toLowerCase() + '/')
+    }
+  }
+</script>

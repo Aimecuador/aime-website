@@ -1,0 +1,16 @@
+{
+  "id": "institucion",
+  "contenido": {
+    "presentacion": "La Asociación de Ingenieros de Minas del Ecuador (AIME) es una organización profesional que agrupa a los ingenieros en minas del país, comprometida con el desarrollo técnico, científico y ético de la minería ecuatoriana.",
+    "proposito": "Nuestro propósito es fomentar la excelencia profesional, promover el intercambio de conocimientos, y fortalecer el rol del ingeniero en minas como un actor clave en la sostenibilidad y competitividad del sector minero nacional.",
+    "historia": "La Asociación fue fundada en el año 1989 con el objetivo de representar y apoyar a los profesionales de la ingeniería en minas en el Ecuador, consolidando un espacio de encuentro, formación y defensa de los intereses gremiales.",
+    "trayectoria": "A lo largo de los años, ha trabajado en estrecha colaboración con instituciones públicas, privadas y académicas, participando activamente en el desarrollo del sector minero del país.",
+    "mision": "Promover el desarrollo integral de los ingenieros en minas del Ecuador, fomentando la ética profesional, la actualización técnica y científica, y el compromiso con una minería responsable y sostenible.",
+    "vision": "Ser una organización líder y referente en el ámbito minero ecuatoriano, reconocida por su compromiso con la excelencia profesional, la innovación y la defensa de los principios técnicos y éticos de la ingeniería en minas.",
+    "presidenciaTitulo": "Conozca a nuestro presidente",
+    "presidenciaTexto": "En el marco de la Asociación de Ingenieros de Minas del Ecuador (AIME), el liderazgo se consolida como un pilar esencial para impulsar el desarrollo del país. El Ing. Flavio Granizo, presidente de la asociación, ha demostrado un firme compromiso con la mejora continua y la innovación en el sector. Su destacada trayectoria profesional, sumada a un sólido enfoque ético, lo convierte en un referente clave para la defensa y el fortalecimiento de los intereses de los profesionales de la industria.",
+    "presidenciaFoto": "/images/home/presidente-aime.jpeg",
+    "directivaFoto": "/images/nosotros/directiva-aime.jpeg",
+    "historiaFoto": "/images/nosotros/historia-aime.webp"
+  }
+}

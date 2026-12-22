@@ -1,0 +1,78 @@
+name: Reconstruir propuesta AIME
+on:
+  push:
+    branches: [feature/cms]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propuesta-decap
+  cancel-in-progress: false
+
+jobs:
+  compilar:
+    if: github.ref == 'refs/heads/feature/cms'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pruebas
+      - run: php -l dist/auth/callback.php
+      - run: php -n tests/acceso.php pruebas
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio-aime
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  publicar-pruebas:
+    needs: compilar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/cms'
+    runs-on: ubuntu-latest
+    permissions: {}
+    environment:
+      name: pruebas
+      url: https://pruebas.aimecuador.org/
+    steps:
+      - name: Descargar la compilación de esta ejecución
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: sitio-aime
+          path: dist/
+          digest-mismatch: error
+      - name: Verificar la cuenta de pruebas y la compilación
+        env:
+          FTP_USER: ${{ secrets.PRUEBAS_FTP_USER }}
+        run: |
+          if [[ "$FTP_USER" != "deploypruebas@aimecuador.org" ]]; then
+            echo "::error::Revisa PRUEBAS_FTP_USER. Se requiere la cuenta del subdominio de pruebas."
+            exit 1
+          fi
+          test -s dist/index.html
+          test -s dist/.htaccess
+          test -s dist/admin/index.html
+          test -s dist/admin/.htaccess
+          test -s dist/admin/config.yml
+          test -s dist/auth/callback.php
+          grep -Fq 'branch: feature/cms' dist/admin/config.yml
+          grep -Fq 'X-Robots-Tag "noindex, nofollow"' dist/.htaccess
+      - name: Publicar por FTPS en el directorio de la cuenta de pruebas
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.PRUEBAS_FTP_SERVER }}
+          username: ${{ secrets.PRUEBAS_FTP_USER }}
+          password: ${{ secrets.PRUEBAS_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./dist/
+          server-dir: ./

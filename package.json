@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:oficial": "npm run build && node scripts/preparar-sitio.mjs produccion",
+    "build:pruebas": "npm run build && node scripts/preparar-sitio.mjs pruebas",
     "preview": "astro preview",
     "astro": "astro",
     "format:fix": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "cms": "node scripts/decap-local.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^4.2.7",
@@ -37,6 +40,7 @@
   "devDependencies": {
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
+    "decap-server": "3.12.0",
     "prettier": "3.5.3",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.6.12"

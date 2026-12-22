@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets'
 import SocialIcons from './SocialIcons'
+import { leerSeccion } from '@/lib/publicaciones'
+const contacto = await leerSeccion('contacto')
+const documentos = await leerSeccion('documentos')
 ---
 
 <footer class="border-t bg-secondary text-white">
@@ -24,7 +27,7 @@ import SocialIcons from './SocialIcons'
           Ecuador.
         </p>
         <div class="mt-6">
-          <SocialIcons
+          <SocialIcons contacto={contacto}
             className="space-x-1 lg:space-x-2"
             iconClassName="size-4"
             iconColor="text-gray-200 rounded-full hover:text-white bg-transparent p-1.5 hover:bg-primary"
@@ -38,7 +41,7 @@ import SocialIcons from './SocialIcons'
             <a href="/" class="text-gray-300 hover:text-primary"> Inicio </a>
           </li>
           <li>
-            <a href="/nosotros" class="text-gray-300 hover:text-primary">
+            <a href="/quienes-somos/" class="text-gray-300 hover:text-primary">
               Nosotros
             </a>
           </li>
@@ -73,7 +76,7 @@ import SocialIcons from './SocialIcons'
           </li>
           <li>
             <a
-              href="/documentos/ESTATUTOS AIME 2023 DEFINITIVO.pdf"
+              href={documentos.estatutos}
               download
               class="text-gray-300 hover:text-primary"
             >
@@ -82,13 +85,14 @@ import SocialIcons from './SocialIcons'
           </li>
           <li>
             <a
-              href="/documentos/REGLAMENTO INTERNO DE LA AIME.pdf"
+              href={documentos.reglamento}
               download
               class="text-gray-300 hover:text-primary"
             >
               Reglamento Interno
             </a>
           </li>
+          <li><a href="/admin/" class="text-gray-300 hover:text-primary">Administración del sitio</a></li>
         </ul>
       </div>
     </div>

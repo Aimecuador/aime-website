@@ -1,0 +1,176 @@
+{
+  "id": "aliados",
+  "contenido": {
+    "rotulo": "Nuestros Aliados",
+    "tituloEmpresas": "Empresas Adherentes",
+    "descripcionEmpresas": "",
+    "mostrarEmpresas": "si",
+    "tituloConvenios": "Convenios Interinstitucionales",
+    "descripcionConvenios": "Establecemos alianzas estratégicas con entidades académicas y gubernamentales para impulsar proyectos de investigación, formación y desarrollo que beneficien al sector minero ecuatoriano.",
+    "mostrarConvenios": "si",
+    "empresas": [
+      {
+        "id": "1",
+        "nombre": "Maccaferri logo",
+        "logo": "/images/convenios/empresas-adherentes/maccaferri.jpg",
+        "enlace": "https://www.maccaferri.com/",
+        "escala": "1",
+        "margen": "0"
+      },
+      {
+        "id": "2",
+        "nombre": "Tecnovoladuras logo",
+        "logo": "/images/convenios/empresas-adherentes/tecnovoladuras.png",
+        "enlace": "https://tecnovoladuras.com/",
+        "escala": "1",
+        "margen": "0"
+      },
+      {
+        "id": "3",
+        "nombre": "Ideal Alambrec logo",
+        "logo": "/images/convenios/empresas-adherentes/ideal-alambrec-latest.png",
+        "enlace": "https://idealalambrec.bekaert.com/soluciones-para-la-construccion/mineria",
+        "escala": "1",
+        "margen": "0"
+      },
+      {
+        "id": "4",
+        "nombre": "Teincomin logo",
+        "logo": "/images/convenios/empresas-adherentes/teincomin.png",
+        "enlace": "https://teincomin.com/web/",
+        "escala": "1",
+        "margen": "0"
+      }
+    ],
+    "convenios": [
+      {
+        "id": "1",
+        "nombre": "Gobierno Autónomo Descentralizado Municipal del Cantón Ibarra",
+        "logo": "/images/convenios/interinstitucionales/municipio-Ibarra.png",
+        "enlace": "https://www.ibarra.gob.ec/site/el-gad-municipal/",
+        "escala": "1",
+        "margen": "10"
+      },
+      {
+        "id": "2",
+        "nombre": "Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental de la Universidad Central del Ecuador",
+        "logo": "/images/convenios/interinstitucionales/figempa.png",
+        "enlace": "https://www.uce.edu.ec/web/figempa",
+        "escala": "1",
+        "margen": "40"
+      },
+      {
+        "id": "3",
+        "nombre": "RUDN University",
+        "logo": "/images/convenios/interinstitucionales/rudn-university.png",
+        "enlace": "https://www.rudn.ru/",
+        "escala": "0.8",
+        "margen": "20"
+      },
+      {
+        "id": "4",
+        "nombre": "Escuela Superior Politécnica del Litoral",
+        "logo": "/images/convenios/cooperacion/espol.png",
+        "enlace": "https://www.espol.edu.ec/es",
+        "escala": "1",
+        "margen": "20"
+      },
+      {
+        "id": "5",
+        "nombre": "Seguridad y Salud Ocupacional",
+        "logo": "/images/convenios/interinstitucionales/consisso.png",
+        "enlace": "https://consisso.com/",
+        "escala": "1",
+        "margen": "40"
+      },
+      {
+        "id": "6",
+        "nombre": "Instituto de Investigación Geológico y Energético",
+        "logo": "/images/convenios/interinstitucionales/iige.jpeg",
+        "enlace": "https://www.geoenergia.gob.ec/",
+        "escala": "0.8",
+        "margen": "0"
+      },
+      {
+        "id": "7",
+        "nombre": "Alianza para el Emprendimiento e Innovación",
+        "logo": "/images/convenios/cooperacion/alianza-emprendimiento-innovacion.png",
+        "enlace": "https://www.aei.ec/",
+        "escala": "1",
+        "margen": "0"
+      },
+      {
+        "id": "8",
+        "nombre": "CAMIPE",
+        "logo": "/images/convenios/cooperacion/camipe.png",
+        "enlace": "",
+        "escala": "1.2",
+        "margen": "40"
+      },
+      {
+        "id": "9",
+        "nombre": "QCS Servicios Profesionales",
+        "logo": "/images/convenios/cooperacion/qcs.png",
+        "enlace": "https://qcs.com.ec/",
+        "escala": "0.9",
+        "margen": "40"
+      },
+      {
+        "id": "10",
+        "nombre": "Universidad Técnica de Machachi",
+        "logo": "/images/convenios/cooperacion/universidad-tecnica-de-machachi.png",
+        "enlace": "https://www.utmachala.edu.ec/portalwp/",
+        "escala": "1",
+        "margen": "40"
+      },
+      {
+        "id": "11",
+        "nombre": "Cámara de la Pequeña Minería",
+        "logo": "/images/convenios/cooperacion/camara-de-la-pequena-mineria-del-ecuador.png",
+        "enlace": "",
+        "escala": "1.05",
+        "margen": "25"
+      },
+      {
+        "id": "12",
+        "nombre": "Intermodal Solutions Group logo",
+        "logo": "/images/convenios/cooperacion/intermodal-solutions-group.jpg",
+        "enlace": "https://pittoship.com/",
+        "escala": "1.1",
+        "margen": "30"
+      },
+      {
+        "id": "13",
+        "nombre": "Cámara de la Industria de la Construcción",
+        "logo": "/images/convenios/interinstitucionales/camicon.png",
+        "enlace": "https://camicon.ec/web/",
+        "escala": "0.75",
+        "margen": "0"
+      },
+      {
+        "id": "14",
+        "nombre": "Women In Mining",
+        "logo": "/images/convenios/cooperacion/women-in-mining.jpg",
+        "enlace": "https://www.wimecuador.com/",
+        "escala": "1",
+        "margen": "0"
+      },
+      {
+        "id": "15",
+        "nombre": "Universidad Nacional de Loja",
+        "logo": "/images/convenios/cooperacion/universidad-nacional-de-loja.png",
+        "enlace": "https://www.unl.edu.ec/",
+        "escala": "0.9",
+        "margen": "30"
+      },
+      {
+        "id": "16",
+        "nombre": "Ministerio de Energía y Minas",
+        "logo": "/images/convenios/interinstitucionales/ministerio-de-energia-y-minas.png",
+        "enlace": "https://www.recursosyenergia.gob.ec/",
+        "escala": "0.9",
+        "margen": "30"
+      }
+    ]
+  }
+}

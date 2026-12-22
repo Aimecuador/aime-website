@@ -1,0 +1,23 @@
+{
+  "id": "taller-multisectorial-gobernanza-ibarra",
+  "titulo": "IV Taller Multisectorial sobre Gobernanza en el Sector Minero – Ibarra 2024",
+  "lugar": "Ibarra, Ecuador",
+  "descripcion": "La ciudad de Ibarra fue sede del IV Taller Multisectorial sobre Gobernanza en el Sector Minero, un espacio que convocó a representantes del gobierno, la industria minera, la academia y la sociedad civil para reflexionar en conjunto sobre el presente y futuro de la minería en Ecuador. Este evento forma parte de una serie de talleres desarrollados por AIME en distintas regiones del país, con el objetivo de construir una hoja de ruta compartida hacia una minería más sostenible, responsable e inclusiva.",
+  "imagen": "/images/eventos/iv-taller-multisectorial-gobernanza-ibarra.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "12 Diciembre, 2024",
+    "orden": 3,
+    "imagenTarjeta": "/images/eventos/cards/iv-taller-multisectorial-gobernanza-ibarra.webp",
+    "tematicas": [
+      "Regulación minera con enfoque de sostenibilidad",
+      "Desarrollo regional y equidad territorial",
+      "Protección ambiental y cooperación multisectorial",
+      "Participación de comunidades y transparencia en la gestión minera"
+    ],
+    "objetivo": "Fortalecer la gobernanza minera como un pilar fundamental para impulsar el desarrollo regional, priorizando políticas públicas que integren la voz de todos los actores involucrados.",
+    "frase": "La sostenibilidad y el desarrollo regional deben ir de la mano con una minería bien gobernada y socialmente comprometida."
+  }
+}

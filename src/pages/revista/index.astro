@@ -1,4 +1,5 @@
 ---
+import { PublicacionesAdicionales } from "@/components/sections/ContenidoListas"
 import Layout from '@/layouts/Layout.astro'
 import { ArrowRight } from 'lucide-react'
 import { Image } from 'astro:assets'
@@ -39,13 +40,8 @@ const publicaciones = [
   {
     id: 'revista',
     titulo: 'Revista AIME',
-    edicion: 'Edición 2025',
     url: '/revista/revista-aime',
-    urlDescarga: '/documentos/revista.pdf',
-    imagen: '/images/revista/revista-aime.jpg',
     alt: 'Revista AIME',
-    descripcion:
-      'Nuestra revista digital con artículos técnicos, entrevistas a profesionales destacados y las últimas innovaciones en el sector minero ecuatoriano.',
     temas: [
       'Innovaciones en minería sostenible',
       'Entrevistas con líderes del sector',
@@ -54,6 +50,8 @@ const publicaciones = [
     textoClase: 'text-white/90', // Clase para el texto de la descripción
   },
 ]
+import { leerSeccion } from '@/lib/publicaciones'
+const documentos = await leerSeccion('documentos')
 ---
 
 <Layout
@@ -91,7 +89,7 @@ const publicaciones = [
               <div class="relative h-96">
                 <a href={pub.url} class="block h-full w-full">
                   <Image
-                    src={pub.imagen}
+                    src={documentos.portadaRevista}
                     alt={pub.alt}
                     width={600}
                     height={600}
@@ -101,9 +99,7 @@ const publicaciones = [
                     <div class="p-4 text-white">
                       <h2 class="mb-2 text-2xl font-bold">{pub.titulo}</h2>
                       <div class="">
-                        <p class={pub.textoClase + ' mt-2'}>
-                          {pub.descripcion}
-                        </p>
+                        <p class={pub.textoClase + ' mt-2'}>{documentos.resumenRevista}</p>
                       </div>
                     </div>
                   </div>
@@ -132,12 +128,12 @@ const publicaciones = [
                 <>
                   <li>
                     <a href={pub.url}>
-                      {pub.titulo} - {pub.edicion}
+                      {pub.titulo} - {documentos.edicionRevista}
                     </a>
                   </li>
-                  {pub.urlDescarga && (
+                  {documentos.revista && (
                     <li>
-                      <a href={pub.urlDescarga}>Descargar {pub.titulo} (PDF)</a>
+                      <a href={documentos.revista}>Descargar {pub.titulo} (PDF)</a>
                     </li>
                   )}
                 </>
@@ -146,6 +142,7 @@ const publicaciones = [
           </ul>
         </div>
       </div>
+      <PublicacionesAdicionales publicaciones={documentos.publicaciones} />
     </div>
   </main>
 </Layout>

@@ -9,6 +9,9 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import { Image } from 'astro:assets'
+import { leerSeccion } from '@/lib/publicaciones'
+const institucion = await leerSeccion('institucion')
+const documentos = await leerSeccion('documentos')
 ---
 
 <Layout
@@ -31,24 +34,14 @@ import { Image } from 'astro:assets'
           <div class="space-y-4">
             <div class="flex items-start gap-3">
               <Users className="mt-1 h-6 w-6 flex-shrink-0 text-primary" />
-              <p>
-                La Asociación de Ingenieros de Minas del Ecuador (AIME) es una
-                organización profesional que agrupa a los ingenieros en minas
-                del país, comprometida con el desarrollo técnico, científico y
-                ético de la minería ecuatoriana.
-              </p>
+              <p class="whitespace-pre-line">{institucion.presentacion}</p>
             </div>
-            <p>
-              Nuestro propósito es fomentar la excelencia profesional, promover
-              el intercambio de conocimientos, y fortalecer el rol del ingeniero
-              en minas como un actor clave en la sostenibilidad y competitividad
-              del sector minero nacional.
-            </p>
+            <p class="whitespace-pre-line">{institucion.proposito}</p>
           </div>
         </div>
         <div class="relative overflow-hidden">
           <Image
-            src="/images/nosotros/directiva-aime.jpeg"
+            src={institucion.directivaFoto}
             alt="Directiva de AIME"
             class="max-h-[400px] w-auto rounded-md shadow-lg"
             width={1200}
@@ -63,7 +56,7 @@ import { Image } from 'astro:assets'
         <div class="order-2 md:order-1">
           <div class="relative overflow-hidden shadow-lg">
             <Image
-              src="/images/nosotros/historia-aime.webp"
+              src={institucion.historiaFoto}
               alt="Fundación histórica de AIME"
               class="h-auto w-full rounded-md object-cover"
               width={1200}
@@ -84,18 +77,9 @@ import { Image } from 'astro:assets'
           <div class="space-y-4">
             <div class="flex items-start gap-3">
               <History className="mt-1 h-6 w-6 flex-shrink-0 text-primary" />
-              <p>
-                La Asociación fue fundada en el año 1989 con el objetivo de
-                representar y apoyar a los profesionales de la ingeniería en
-                minas en el Ecuador, consolidando un espacio de encuentro,
-                formación y defensa de los intereses gremiales.
-              </p>
+              <p class="whitespace-pre-line">{institucion.historia}</p>
             </div>
-            <p>
-              A lo largo de los años, ha trabajado en estrecha colaboración con
-              instituciones públicas, privadas y académicas, participando
-              activamente en el desarrollo del sector minero del país.
-            </p>
+            <p class="whitespace-pre-line">{institucion.trayectoria}</p>
           </div>
         </div>
       </div>
@@ -121,12 +105,7 @@ import { Image } from 'astro:assets'
             <Compass className="h-6 w-6 text-primary" />
             <h2 class="text-2xl font-bold">Misión</h2>
           </div>
-          <p>
-            Promover el desarrollo integral de los ingenieros en minas del
-            Ecuador, fomentando la ética profesional, la actualización técnica y
-            científica, y el compromiso con una minería responsable y
-            sostenible.
-          </p>
+          <p class="whitespace-pre-line">{institucion.mision}</p>
         </div>
         <div
           class="max-w-sm rounded-md border-l-4 border-primary bg-muted p-8 shadow-md transition-shadow duration-300 hover:shadow-lg"
@@ -135,12 +114,7 @@ import { Image } from 'astro:assets'
             <Target className="h-6 w-6 text-primary" />
             <h2 class="text-2xl font-bold">Visión</h2>
           </div>
-          <p>
-            Ser una organización líder y referente en el ámbito minero
-            ecuatoriano, reconocida por su compromiso con la excelencia
-            profesional, la innovación y la defensa de los principios técnicos y
-            éticos de la ingeniería en minas.
-          </p>
+          <p class="whitespace-pre-line">{institucion.vision}</p>
         </div>
       </div>
     </section>
@@ -156,7 +130,7 @@ import { Image } from 'astro:assets'
       </div>
 
       <h2 class="mb-6 text-3xl font-bold">Valores y Principios</h2>
-      <AccordionValores client:visible />
+      <AccordionValores />
     </section>
 
     <section class="mb-16">
@@ -233,7 +207,7 @@ import { Image } from 'astro:assets'
               Asociación de Ingenieros de Minas del Ecuador.
             </p>
             <a
-              href="/documentos/ESTATUTOS AIME 2023 DEFINITIVO.pdf"
+              href={documentos.estatutos}
               download
               class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/80"
             >
@@ -290,7 +264,7 @@ import { Image } from 'astro:assets'
               miembros de AIME.
             </p>
             <a
-              href="/documentos/REGLAMENTO INTERNO DE LA AIME.pdf"
+              href={documentos.reglamento}
               download
               class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/80"
             >

@@ -1,0 +1,18 @@
+---
+import Editor from '@/components/cms/vistas-previas'
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Administración del sitio | AIME</title>
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+    <script is:inline>window.CMS_MANUAL_INIT = true</script>
+  </head>
+  <body>
+    <script is:inline src="/admin/decap-3.19.0/decap-cms.js"></script>
+    <Editor client:only="react" />
+  </body>
+</html>

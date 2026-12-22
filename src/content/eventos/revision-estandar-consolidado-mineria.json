@@ -1,0 +1,31 @@
+{
+  "id": "revision-estandar-consolidado-mineria",
+  "titulo": "Revisión Técnica del Estándar Consolidado para Minería",
+  "lugar": "Sede AIME, Quito",
+  "descripcion": "La Asociación de Ingenieros de Minas del Ecuador (AIME), a través de la CESSA, participó activamente en la revisión técnica del Estándar Consolidado para Minería, una propuesta que busca elevar las prácticas mineras en Ecuador hacia un modelo más ético, responsable y sostenible.",
+  "imagen": "/images/eventos/revision-tecnica-del-estandar-consolidado-para-mineria.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "Octubre-Noviembre, 2024",
+    "orden": 6,
+    "imagenTarjeta": "/images/eventos/cards/revision-tecnica-del-estandar-consolidado-para-mineria.webp",
+    "comision": "Comisión de Seguridad, Salud y Ambiente (CESSA – AIME)",
+    "ejes": [
+      "Ética y prácticas comerciales responsables",
+      "Salvaguarda de los derechos laborales",
+      "Impacto social positivo",
+      "Cuidado del medio ambiente"
+    ],
+    "equipo": [
+      "Ing. Byron Andrade – Director de la CESSA – AIME",
+      "Ing. Patricia Vinueza – CESSA – AIME",
+      "Fabricio Proaño – Consultor en responsabilidad social",
+      "María José Rodríguez – Consultora en sostenibilidad y género",
+      "Flavio Granizo – Presidente de AIME",
+      "Andrés Ycaza – Socio de Flor Bustamante Pizarro y Hurtado"
+    ],
+    "mensaje": "AIME reafirma su compromiso con una minería ética, inclusiva y sostenible, al servicio del desarrollo del Ecuador y de las futuras generaciones."
+  }
+}

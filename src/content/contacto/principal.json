@@ -1,0 +1,19 @@
+{
+  "id": "contacto",
+  "contenido": {
+    "direccion": "Av. Francisco de Orellana E4 -65 y 9 de Octubre, casa CIGMIPA, Quito, Ecuador",
+    "telefono": "023238003 - 0968204060",
+    "correo": "secretaria@aimecuador.org",
+    "horario": "Lunes a Viernes: 9:00am - 17:00pm",
+    "whatsapp": "593968204060",
+    "mapa": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.794898807083!2d-78.4925312!3d-0.196322!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59b6585003af3%3A0x3ade300a249ee288!2sAsociaci%C3%B3n%20de%20Ingenieros%20de%20Minas%20del%20Ecuador!5e0!3m2!1ses-419!2sec!4v1743730844658!5m2!1ses-419!2sec",
+    "facebook": "https://www.facebook.com/AimeEcuador",
+    "instagram": "https://www.instagram.com/aime_ecuador/",
+    "linkedin": "https://www.linkedin.com/company/asociaci%C3%B3n-de-ingenieros-de-minas-del-ecuador",
+    "tiktok": "https://www.tiktok.com/@aime_ecuador",
+    "twitter": "https://twitter.com/aime_ecuador",
+    "youtube": "https://www.youtube.com/@asociaciondeingenierosdemi7834",
+    "facebookVideo": "https://www.facebook.com/AimeEcuador/videos/550865692879305",
+    "youtubeLista": "https://www.youtube.com/playlist?list=PLmbzm9HyfWz2sOzDknmHskhq7NC6ZC7wI"
+  }
+}

@@ -1,0 +1,5 @@
+# El navegador de Decap lee la configuración de esta carpeta.
+<Files "config.yml">
+  Order Allow,Deny
+  Allow from all
+</Files>

@@ -1,0 +1,24 @@
+{
+  "id": "resultados-laboratorio-social-innovacion-minero",
+  "titulo": "Presentación de Resultados del Laboratorio Social de Innovación Energético Minero",
+  "lugar": "Universidad UTE, Quito",
+  "descripcion": "El evento reunió a representantes de instituciones públicas y privadas, academia, gremios técnicos y sociedad civil, quienes participaron activamente en la presentación de los resultados obtenidos a través de los talleres multisectoriales realizados durante el año 2024.",
+  "imagen": "/images/eventos/resultados-laboratorio-social-innovacion.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "15 Enero, 2025",
+    "orden": 2,
+    "imagenTarjeta": "/images/eventos/cards/resultados-laboratorio-social-innovacion.webp",
+    "organizadores": "Laboratorio Social de Innovación Energético Minero – Universidad UTE, en colaboración con la Asociación de Ingenieros de Minas del Ecuador (AIME)",
+    "objetivo": "Socializar la propuesta de una herramienta de gobernanza minera orientada al cumplimiento de los Objetivos de Desarrollo Sostenible (ODS) y la Agenda 2030, construida de forma participativa a través del diálogo entre múltiples sectores.",
+    "resultados": [
+      "Consolidación de aportes ciudadanos e institucionales para una minería más inclusiva.",
+      "Elaboración de una propuesta de gobernanza con enfoque sostenible.",
+      "Entrega de los resultados al Ministerio de Minería para su análisis y validación."
+    ],
+    "impacto": "Esta iniciativa marca un hito en la construcción colectiva de políticas públicas mineras que promueven la transparencia, la equidad y la sostenibilidad, fortaleciendo los lazos entre actores estratégicos del país.",
+    "frase": "Juntos construimos un mejor futuro para el sector minero y nuestro país."
+  }
+}
