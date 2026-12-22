@@ -2,6 +2,7 @@
 import Agenda from '@/components/eventos/Agenda'
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
+import EspecialAime from '@/components/EspecialAime.astro'
 import { Image } from 'astro:assets'
 import { Organizaciones } from '@/components/sections/ContenidoListas'
 import FacebookNoticias from '@/components/sections/FacebookNoticias'
@@ -16,6 +17,7 @@ const aliados = await leerSeccion('aliados')
   title="AIME - Asociación de Ingenieros de Minas del Ecuador"
   description="Somos una organización técnica científica que agrupa a profesionales de la industria minera ecuatoriana, con reconocimiento a nivel nacional e internacional. ¡Forjemos juntos un futuro exitoso!"
 >
+  <EspecialAime />
   <Hero />
 
   <section class="py-16">
