@@ -8,7 +8,7 @@ Para iniciar manualmente, ejecuta `npm ci` y `npm run dev` desde la raíz del re
 
 Los cambios se guardan en `src/content/` y los adjuntos en `public/uploads/`. Revisa los archivos con `git status -sb` y comprueba que estás en `feature/cms` antes de registrar cambios. El repositorio es público. Usa únicamente material apto para difusión.
 
-El flujo de revisión de `feature/cms` compila y guarda un artefacto. La publicación por FTPS corresponde al flujo de `main`.
+Cada envío a `feature/cms` compila el sitio y publica el resultado en `https://pruebas.aimecuador.org/`. En GitHub, limita el entorno `pruebas` a esa rama y configura los secretos `PRUEBAS_FTP_SERVER`, `PRUEBAS_FTP_USER` y `PRUEBAS_FTP_PASSWORD`. La raíz de la cuenta FTPS debe ser la carpeta del subdominio. La publicación del dominio principal usa el flujo de `main`.
 
 ## Astro Starter Kit
 

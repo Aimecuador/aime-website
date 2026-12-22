@@ -32,3 +32,37 @@ jobs:
           path: dist/
           include-hidden-files: true
           if-no-files-found: error
+
+  publicar-pruebas:
+    needs: compilar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/cms'
+    runs-on: ubuntu-latest
+    permissions: {}
+    environment:
+      name: pruebas
+      url: https://pruebas.aimecuador.org/
+    steps:
+      - name: Descargar la compilación de esta ejecución
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: sitio-aime
+          path: dist/
+          digest-mismatch: error
+      - name: Comprobar el sitio y el panel antes de publicar
+        run: |
+          test -s dist/index.html
+          test -s dist/.htaccess
+          test -s dist/admin/index.html
+          test -s dist/admin/.htaccess
+          test -s dist/admin/config.yml
+      - name: Publicar por FTPS en el directorio de la cuenta de pruebas
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.PRUEBAS_FTP_SERVER }}
+          username: ${{ secrets.PRUEBAS_FTP_USER }}
+          password: ${{ secrets.PRUEBAS_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./dist/
+          server-dir: ./
