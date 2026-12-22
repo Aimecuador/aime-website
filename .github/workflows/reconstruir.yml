@@ -2,8 +2,6 @@ name: Reconstruir propuesta AIME
 on:
   push:
     branches: [feature/cms]
-  schedule:
-    - cron: '17 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,6 +13,7 @@ concurrency:
 
 jobs:
   compilar:
+    if: github.ref == 'refs/heads/feature/cms'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,12 +24,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: php -l public/auth/callback.php
-      - run: npm run build
-      - name: Comprobar que la configuración privada queda fuera del sitio
-        run: |
-          test -s dist/auth/callback.php
-          test -z "$(find dist -iname 'aime-decap-pruebas.ini' -print -quit)"
+      - run: npm run build:pruebas
+      - run: php -l dist/auth/callback.php
+      - run: php -n tests/acceso.php pruebas
       - uses: actions/upload-artifact@v4
         with:
           name: sitio-aime
@@ -57,7 +53,7 @@ jobs:
         env:
           FTP_USER: ${{ secrets.PRUEBAS_FTP_USER }}
         run: |
-          if [[ "$FTP_USER" != *pruebas@aimecuador.org ]]; then
+          if [[ "$FTP_USER" != "deploypruebas@aimecuador.org" ]]; then
             echo "::error::Revisa PRUEBAS_FTP_USER. Se requiere la cuenta del subdominio de pruebas."
             exit 1
           fi
@@ -67,8 +63,8 @@ jobs:
           test -s dist/admin/.htaccess
           test -s dist/admin/config.yml
           test -s dist/auth/callback.php
-          # Evitar que los buscadores indexen la copia de pruebas.
-          printf '\n<IfModule mod_headers.c>\n  Header always set X-Robots-Tag "noindex, nofollow"\n</IfModule>\n' >> dist/.htaccess
+          grep -Fq 'branch: feature/cms' dist/admin/config.yml
+          grep -Fq 'X-Robots-Tag "noindex, nofollow"' dist/.htaccess
       - name: Publicar por FTPS en el directorio de la cuenta de pruebas
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:

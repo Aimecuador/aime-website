@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:oficial": "npm run build && node scripts/preparar-sitio.mjs produccion",
+    "build:pruebas": "npm run build && node scripts/preparar-sitio.mjs pruebas",
     "preview": "astro preview",
     "astro": "astro",
     "format:fix": "prettier --write .",

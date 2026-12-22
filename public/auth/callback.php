@@ -1,8 +1,10 @@
 <?php
 declare(strict_types=1);
 
-// La aplicación registrada en GitHub corresponde únicamente a este subdominio.
+// La compilación fija un único origen y un archivo privado por entorno.
 const EDITOR_HOST = 'pruebas.aimecuador.org';
+const CONFIG_FILE = 'aime-decap-pruebas.ini';
+const EDITOR_ID = 206944456; // Aimecuador
 const EDITOR_ORIGIN = 'https://' . EDITOR_HOST;
 const CALLBACK = EDITOR_ORIGIN . '/auth/callback.php';
 const REPOSITORY = 'Aimecuador/aime-website';
@@ -81,14 +83,14 @@ function githubRequest(string $url, array $headers, array $fields = []): array
     return $data;
 }
 
-// En cPanel, el archivo se guarda junto a la carpeta del subdominio, fuera de la web.
-$path = dirname(__DIR__, 2) . '/aime-decap-pruebas.ini';
+// El inicio de cPanel contiene public_html y el directorio del subdominio.
+$path = dirname(__DIR__, 2) . '/' . CONFIG_FILE;
 $settings = is_readable($path) ? parse_ini_file($path, false, INI_SCANNER_RAW) : [];
 $clientId = $settings['client_id'] ?? '';
 $clientSecret = $settings['client_secret'] ?? '';
 if (!is_string($clientId) || $clientId === '' || !is_string($clientSecret) || $clientSecret === '' ||
     !function_exists('curl_init')) {
-    failLogin('Falta completar la configuración de GitHub en el alojamiento de pruebas.');
+    failLogin('Falta completar la configuración de GitHub en el alojamiento.');
 }
 
 session_name('__Host-AimeDecap');
@@ -139,9 +141,12 @@ $token = $grant['access_token'] ?? '';
 if (!is_string($token) || $token === '') {
     failLogin('GitHub no completó el inicio de sesión. Revisa la configuración de la aplicación.');
 }
-$repository = githubRequest('https://api.github.com/repos/' . REPOSITORY, [
-    'Authorization: Bearer ' . $token,
-]);
+$authorization = ['Authorization: Bearer ' . $token];
+$editor = githubRequest('https://api.github.com/user', $authorization);
+if (($editor['id'] ?? null) !== EDITOR_ID) {
+    failLogin('Esta cuenta de GitHub no está autorizada para administrar la web de AIME.');
+}
+$repository = githubRequest('https://api.github.com/repos/' . REPOSITORY, $authorization);
 if (($repository['permissions']['push'] ?? false) !== true) {
     failLogin('Tu cuenta de GitHub necesita permiso de escritura en ' . REPOSITORY . '.');
 }
