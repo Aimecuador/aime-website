@@ -10,6 +10,19 @@ Los cambios se guardan en `src/content/` y los adjuntos en `public/uploads/`. Re
 
 Cada envío a `feature/cms` compila el sitio y publica el resultado en `https://pruebas.aimecuador.org/`. En GitHub, limita el entorno `pruebas` a esa rama y configura los secretos `PRUEBAS_FTP_SERVER`, `PRUEBAS_FTP_USER` y `PRUEBAS_FTP_PASSWORD`. La raíz de la cuenta FTPS debe ser la carpeta del subdominio. La publicación del dominio principal usa el flujo de `main`.
 
+## Acceso a Decap en pruebas
+
+En [el panel de pruebas](https://pruebas.aimecuador.org/admin/) se inicia sesión con GitHub. La aplicación debe estar instalada solo en `Aimecuador/aime-website` y tener permiso de lectura y escritura de contenido. La dirección de retorno es `https://pruebas.aimecuador.org/auth/callback.php`. El servidor necesita PHP con cURL y sesiones. Cuando caduque el acceso, vuelve a iniciar sesión.
+
+En el directorio de inicio de cPanel, junto a las carpetas `public_html` y `pruebas.aimecuador.org` y fuera de ambas, crea `aime-decap-pruebas.ini` con permisos `600`. Usa los valores de **Client ID** y **Client secret** de la aplicación de pruebas. Mantén este archivo fuera de Git y de las carpetas públicas.
+
+```ini
+client_id=REEMPLAZAR
+client_secret=REEMPLAZAR
+```
+
+Decap escribe en `feature/cms`. El permiso de la aplicación abarca el repositorio. Configura las protecciones de `main` en GitHub por separado.
+
 ## Astro Starter Kit
 
 ```sh
