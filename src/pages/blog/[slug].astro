@@ -1,6 +1,8 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 import { ArticuloBlog } from '@/components/sections/ArticuloBlog'
+import CronicaForo from '@/components/sections/CronicaForo.astro'
+import { foro360 } from '@/lib/foro360'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
 import { ArrowLeft } from 'lucide-react'
 
@@ -26,15 +28,21 @@ const { post, prevPost, nextPost } = Astro.props
       </ButtonLink>
     </div>
 
-    <ArticuloBlog
-      titulo={post.titulo}
-      fecha={post.fecha}
-      autor={post.autor || 'Equipo AIME'}
-      categorias={post.categorias || ''}
-      imagen={post.imagen}
-      resumen={post.resumen || undefined}
-      contenido={post.contenido || undefined}
-    />
+    {
+      post.id === foro360.id ? (
+        <CronicaForo post={post} />
+      ) : (
+        <ArticuloBlog
+          titulo={post.titulo}
+          fecha={post.fecha}
+          autor={post.autor || 'Equipo AIME'}
+          categorias={post.categorias || ''}
+          imagen={post.imagen}
+          resumen={post.resumen || undefined}
+          contenido={post.contenido || undefined}
+        />
+      )
+    }
 
     <div class="mx-auto max-w-4xl">
       <div class="mt-12 flex justify-between">
