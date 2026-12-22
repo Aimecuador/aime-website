@@ -13,7 +13,7 @@
   "destacado": true,
   "aprobado": true,
   "oculto": true,
-  "archivado": false,
+  "archivado": true,
   "memoria": {
     "destacados": [],
     "tematicas": [],
