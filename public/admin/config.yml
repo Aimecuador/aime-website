@@ -1,0 +1,1207 @@
+backend:
+  name: git-gateway
+  branch: feature/cms
+local_backend:
+  url: http://127.0.0.1:8082/api/v1
+locale: es
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - name: eventos
+    label: Eventos
+    folder: src/content/eventos
+    create: true
+    delete: false
+    extension: json
+    format: json
+    identifier_field: titulo
+    slug: '{{fields.id}}'
+    summary: '{{titulo}}'
+    fields:
+      - name: id
+        label: Identificador
+        widget: uuid
+      - name: titulo
+        label: Título
+        widget: string
+      - name: lugar
+        label: Lugar o modalidad
+        widget: string
+        required: false
+      - name: descripcion
+        label: Descripción
+        widget: text
+        required: false
+      - name: imagen
+        label: Imagen principal
+        widget: image
+        required: false
+        choose_url: false
+        media_library:
+          config:
+            max_file_size: 12582912
+      - name: poster
+        label: Póster opcional
+        widget: image
+        required: false
+        choose_url: false
+        media_library:
+          config:
+            max_file_size: 12582912
+      - name: qr
+        label: Código QR opcional
+        widget: image
+        required: false
+        choose_url: false
+        media_library:
+          config:
+            max_file_size: 12582912
+      - name: enlace
+        label: Enlace de inscripción
+        widget: string
+        required: false
+        pattern:
+          - ^https://[^\s]+$
+          - Usa un enlace HTTPS.
+      - name: inicio
+        label: Inicio del evento
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: fin
+        label: Fin del evento
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: publicar
+        label: Publicar desde
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: retirar
+        label: Retirar de portada y pasar al historial
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: cierre
+        label: Cerrar inscripciones
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: destacado
+        label: Destacar en la portada
+        widget: boolean
+        default: true
+      - name: aprobado
+        label: Publicar o programar
+        widget: boolean
+        default: false
+      - name: oculto
+        label: Ocultar temporalmente
+        widget: boolean
+        default: false
+      - name: archivado
+        label: Archivar sin borrar
+        widget: boolean
+        default: false
+      - name: memoria
+        label: Ficha del historial original
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - name: fecha
+            label: Fecha tal como se publicó
+            widget: string
+            required: false
+          - name: orden
+            label: Orden en el historial
+            widget: number
+            value_type: int
+            required: false
+          - name: imagenTarjeta
+            label: Imagen de tarjeta
+            widget: image
+            required: false
+            choose_url: false
+            media_library:
+              config:
+                max_file_size: 12582912
+          - name: objetivo
+            label: Objetivo
+            widget: text
+            required: false
+          - name: impacto
+            label: Impacto
+            widget: text
+            required: false
+          - name: frase
+            label: Frase
+            widget: text
+            required: false
+          - name: mensaje
+            label: Mensaje
+            widget: text
+            required: false
+          - name: organizadores
+            label: Organizadores
+            widget: text
+            required: false
+          - name: comision
+            label: Comision
+            widget: text
+            required: false
+          - name: compromiso
+            label: Compromiso
+            widget: text
+            required: false
+          - name: destacados
+            label: Destacados
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: tematicas
+            label: Tematicas
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: temas
+            label: Temas
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: ejes
+            label: Ejes
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: pilares
+            label: Pilares
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: resultados
+            label: Resultados
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: equipo
+            label: Equipo
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+          - name: participantes
+            label: Participantes
+            widget: list
+            required: false
+            default: []
+            field:
+              name: texto
+              label: Texto
+              widget: string
+        hint: Solo para las fichas históricas importadas. En un evento nuevo, deja este bloque vacío.
+    view_filters:
+      - label: Archivados
+        field: archivado
+        pattern: 'true'
+      - label: Ocultos
+        field: oculto
+        pattern: 'true'
+  - name: blog
+    label: Blog
+    folder: src/content/blog
+    create: true
+    delete: false
+    extension: json
+    format: json
+    identifier_field: titulo
+    slug: '{{fields.id}}'
+    summary: '{{titulo}}'
+    fields:
+      - name: id
+        label: Identificador
+        widget: uuid
+      - name: titulo
+        label: Título
+        widget: string
+      - name: resumen
+        label: Resumen
+        widget: text
+        required: false
+      - name: contenido
+        label: Texto del artículo
+        widget: text
+        required: false
+      - name: autor
+        label: Autor
+        widget: string
+        default: Equipo AIME
+      - name: categorias
+        label: Categorías separadas por coma
+        widget: string
+        required: false
+      - name: imagen
+        label: Foto opcional
+        widget: image
+        required: false
+        choose_url: false
+        media_library:
+          config:
+            max_file_size: 12582912
+      - name: imagenTarjeta
+        label: Foto de la tarjeta
+        widget: image
+        required: false
+        choose_url: false
+        media_library:
+          config:
+            max_file_size: 12582912
+      - name: publicada
+        label: Fecha de publicación (vacía para borrador)
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: retirar
+        label: Retirar del blog
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: oculto
+        label: Ocultar artículo
+        widget: boolean
+        default: false
+      - name: archivado
+        label: Archivar sin borrar
+        widget: boolean
+        default: false
+      - name: archivada
+        label: Fecha de archivo anterior (si existe)
+        widget: datetime
+        required: false
+        default: ''
+        picker_utc: false
+        hint: Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu equipo.
+      - name: migrado
+        label: Artículo histórico
+        widget: hidden
+        default: false
+    view_filters:
+      - label: Archivados
+        field: archivado
+        pattern: 'true'
+      - label: Ocultos
+        field: oculto
+        pattern: 'true'
+  - name: carrusel
+    label: Carrusel de portada
+    delete: false
+    files:
+      - name: portada
+        label: Carrusel de portada
+        file: src/content/carrusel/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: 1
+          - name: diapositivas
+            label: Orden de diapositivas
+            widget: list
+            default: []
+            required: false
+            summary: '{{fields.nombre}}'
+            fields:
+              - name: id
+                label: Identificador
+                widget: uuid
+              - name: nombre
+                label: Nombre
+                widget: string
+              - name: tipo
+                label: Tipo
+                widget: select
+                options:
+                  - value: imagen
+                    label: Imagen
+                  - value: video
+                    label: Video
+                  - value: institucional
+                    label: Institucional
+                  - value: afiliacion
+                    label: Afiliación
+                default: imagen
+              - name: ruta
+                label: Imagen o video
+                widget: file
+                required: false
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 52428800
+              - name: visible
+                label: Mostrar en portada
+                widget: boolean
+                default: false
+              - name: ajuste
+                label: Ajuste
+                widget: select
+                options:
+                  - label: Llenar la pantalla
+                    value: cover
+                  - label: Mostrar el archivo completo
+                    value: contain
+                default: cover
+              - name: foco
+                label: Encuadre
+                widget: select
+                options:
+                  - value: center
+                    label: Centro
+                  - value: left
+                    label: Izquierda
+                  - value: right
+                    label: Derecha
+                  - value: top
+                    label: Arriba
+                  - value: bottom
+                    label: Abajo
+                default: center
+              - name: segundos
+                label: Segundos en pantalla
+                widget: number
+                default: 9
+                min: 3
+                max: 60
+                value_type: int
+              - name: publicar
+                label: Publicar desde
+                widget: datetime
+                required: false
+                default: ''
+                picker_utc: false
+                hint: >-
+                  Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                  equipo.
+              - name: retirar
+                label: Retirar desde
+                widget: datetime
+                required: false
+                default: ''
+                picker_utc: false
+                hint: >-
+                  Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                  equipo.
+              - name: archivado
+                label: Archivar sin borrar
+                widget: boolean
+                default: false
+  - name: mineria
+    label: Minería para Todos
+    delete: false
+    files:
+      - name: mineria
+        label: Minería para Todos
+        file: src/content/mineria/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: mineria
+          - name: contenido
+            label: Minería para Todos
+            widget: object
+            fields:
+              - name: titulo
+                label: Título del programa
+                widget: string
+                required: true
+              - name: intro
+                label: Presentación
+                widget: text
+                required: true
+              - name: objetivo
+                label: Objetivo
+                widget: text
+                required: true
+              - name: participacion
+                label: Participación
+                widget: text
+                required: true
+              - name: tituloTemporadas
+                label: Título de temporadas
+                widget: string
+                required: true
+              - name: tituloEpisodios
+                label: Título de episodios
+                widget: string
+                required: true
+              - name: tituloPlaylist
+                label: Título de la lista en YouTube
+                widget: string
+                required: true
+              - name: episodiosTexto
+                label: Descripción de los episodios
+                widget: text
+                required: true
+              - name: entrevistas
+                label: Texto sobre entrevistas
+                widget: text
+                required: true
+              - name: organizacion
+                label: Texto sobre temporadas
+                widget: text
+                required: true
+              - name: tituloCanal
+                label: Título del canal
+                widget: string
+                required: true
+              - name: tituloAcceso
+                label: Título de acceso
+                widget: string
+                required: true
+              - name: canalTexto
+                label: Descripción del canal
+                widget: text
+                required: true
+              - name: logo
+                label: Logotipo
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: portada
+                label: Imagen principal
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: miniatura
+                label: Imagen del video destacado
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: temporadas
+                label: Temporadas
+                widget: list
+                summary: '{{fields.titulo}}'
+                label_singular: temporada
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: titulo
+                    label: Nombre
+                    widget: string
+                    required: true
+                  - name: fecha
+                    label: Fecha de inicio
+                    widget: string
+                    required: false
+                  - name: descripcion
+                    label: Descripción
+                    widget: text
+                    required: false
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+              - name: episodios
+                label: Episodios individuales
+                widget: list
+                summary: '{{fields.titulo}}'
+                label_singular: episodio
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: titulo
+                    label: Título
+                    widget: string
+                    required: true
+                  - name: fecha
+                    label: Fecha
+                    widget: string
+                    required: false
+                  - name: descripcion
+                    label: Descripción
+                    widget: text
+                    required: false
+                  - name: imagen
+                    label: Miniatura
+                    widget: image
+                    required: false
+                    choose_url: false
+                    media_library:
+                      config:
+                        max_file_size: 12582912
+                  - name: enlace
+                    label: Enlace al video
+                    widget: string
+                    required: true
+                    pattern:
+                      - ^https://[^\s]+$
+                      - Usa un enlace HTTPS.
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+  - name: contacto
+    label: Contacto y redes
+    delete: false
+    files:
+      - name: contacto
+        label: Contacto y redes
+        file: src/content/contacto/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: contacto
+          - name: contenido
+            label: Contacto y redes
+            widget: object
+            fields:
+              - name: direccion
+                label: Dirección
+                widget: string
+                required: true
+              - name: telefono
+                label: Teléfono visible
+                widget: string
+                required: true
+              - name: correo
+                label: Correo de contacto visible
+                widget: string
+                required: true
+                pattern:
+                  - ^[^\s@]+@[^\s@]+\.[^\s@]+$
+                  - Escribe un correo válido.
+              - name: horario
+                label: Horario de atención
+                widget: string
+                required: true
+              - name: whatsapp
+                label: WhatsApp con indicativo de país
+                widget: string
+                required: false
+                pattern:
+                  - ^[1-9][0-9]{7,14}$
+                  - Incluye el indicativo del país, solo dígitos.
+              - name: facebook
+                label: Facebook
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: instagram
+                label: Instagram
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: linkedin
+                label: LinkedIn
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: tiktok
+                label: TikTok
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: twitter
+                label: Twitter
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: youtube
+                label: YouTube
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: facebookVideo
+                label: Minería para Todos · video en Facebook
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: youtubeLista
+                label: Minería para Todos · lista de YouTube
+                widget: string
+                required: false
+                pattern:
+                  - ^https://[^\s]+$
+                  - Usa un enlace HTTPS.
+              - name: mapa
+                label: Enlace para insertar el mapa de Google
+                widget: string
+                required: true
+                pattern:
+                  - ^https://www\.google\.com/maps/embed\?
+                  - Usa la URL para insertar el mapa de Google.
+  - name: institucion
+    label: Información institucional
+    delete: false
+    files:
+      - name: institucion
+        label: Información institucional
+        file: src/content/institucion/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: institucion
+          - name: contenido
+            label: Información institucional
+            widget: object
+            fields:
+              - name: presidenciaTitulo
+                label: Título de presidencia
+                widget: string
+                required: true
+              - name: presidenciaTexto
+                label: Texto de presidencia
+                widget: text
+                required: true
+              - name: presidenciaFoto
+                label: Foto de presidencia
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: directivaFoto
+                label: Foto de la directiva
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: presentacion
+                label: Presentación de AIME
+                widget: text
+                required: true
+              - name: proposito
+                label: Propósito
+                widget: text
+                required: true
+              - name: historia
+                label: Origen de AIME
+                widget: text
+                required: true
+              - name: trayectoria
+                label: Trayectoria
+                widget: text
+                required: true
+              - name: historiaFoto
+                label: Foto histórica
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: mision
+                label: Misión
+                widget: text
+                required: true
+              - name: vision
+                label: Visión
+                widget: text
+                required: true
+  - name: comisiones
+    label: Comisiones
+    delete: false
+    files:
+      - name: comisiones
+        label: Comisiones
+        file: src/content/comisiones/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: comisiones
+          - name: contenido
+            label: Comisiones
+            widget: object
+            fields:
+              - name: comisiones
+                label: Comisiones técnicas
+                widget: list
+                summary: '{{fields.titulo}}'
+                label_singular: comisión
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: titulo
+                    label: Nombre de la comisión
+                    widget: string
+                    required: true
+                  - name: director
+                    label: Responsable
+                    widget: string
+                    required: true
+                  - name: cargo
+                    label: Cargo
+                    widget: string
+                    required: true
+                  - name: descripcion
+                    label: Descripción
+                    widget: text
+                    required: true
+                  - name: funciones
+                    label: Funciones (una por línea)
+                    widget: text
+                    required: true
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+  - name: aliados
+    label: Aliados y convenios
+    delete: false
+    files:
+      - name: aliados
+        label: Aliados y convenios
+        file: src/content/aliados/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: aliados
+          - name: contenido
+            label: Aliados y convenios
+            widget: object
+            fields:
+              - name: rotulo
+                label: Rótulo de la sección
+                widget: string
+                required: true
+              - name: tituloEmpresas
+                label: Título de empresas adherentes
+                widget: string
+                required: true
+              - name: descripcionEmpresas
+                label: Descripción de empresas adherentes
+                widget: text
+                required: false
+              - name: mostrarEmpresas
+                label: Mostrar empresas adherentes en portada
+                widget: select
+                options:
+                  - label: Sí
+                    value: si
+                  - label: 'No'
+                    value: 'no'
+                default: si
+              - name: tituloConvenios
+                label: Título de convenios
+                widget: string
+                required: true
+              - name: descripcionConvenios
+                label: Descripción de convenios
+                widget: text
+                required: false
+              - name: mostrarConvenios
+                label: Mostrar convenios en portada
+                widget: select
+                options:
+                  - label: Sí
+                    value: si
+                  - label: 'No'
+                    value: 'no'
+                default: si
+              - name: empresas
+                label: Empresas adherentes
+                widget: list
+                summary: '{{fields.nombre}}'
+                label_singular: empresa
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: nombre
+                    label: Nombre
+                    widget: string
+                    required: true
+                  - name: logo
+                    label: Logotipo
+                    widget: image
+                    required: true
+                    choose_url: false
+                    media_library:
+                      config:
+                        max_file_size: 12582912
+                  - name: enlace
+                    label: Sitio web
+                    widget: string
+                    required: false
+                    pattern:
+                      - ^https://[^\s]+$
+                      - Usa un enlace HTTPS.
+                  - name: visible
+                    label: Mostrar organización en portada
+                    widget: select
+                    options:
+                      - label: Sí
+                        value: si
+                      - label: 'No'
+                        value: 'no'
+                    default: si
+                  - name: escala
+                    label: Escala del logotipo
+                    widget: string
+                    required: false
+                  - name: margen
+                    label: Margen izquierdo
+                    widget: string
+                    required: false
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+              - name: convenios
+                label: Convenios
+                widget: list
+                summary: '{{fields.nombre}}'
+                label_singular: convenio
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: nombre
+                    label: Nombre
+                    widget: string
+                    required: true
+                  - name: logo
+                    label: Logotipo
+                    widget: image
+                    required: true
+                    choose_url: false
+                    media_library:
+                      config:
+                        max_file_size: 12582912
+                  - name: enlace
+                    label: Sitio web
+                    widget: string
+                    required: false
+                    pattern:
+                      - ^https://[^\s]+$
+                      - Usa un enlace HTTPS.
+                  - name: visible
+                    label: Mostrar organización en portada
+                    widget: select
+                    options:
+                      - label: Sí
+                        value: si
+                      - label: 'No'
+                        value: 'no'
+                    default: si
+                  - name: escala
+                    label: Escala del logotipo
+                    widget: string
+                    required: false
+                  - name: margen
+                    label: Margen izquierdo
+                    widget: string
+                    required: false
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+  - name: documentos
+    label: Documentos y revista
+    delete: false
+    files:
+      - name: documentos
+        label: Documentos y revista
+        file: src/content/documentos/principal.json
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: documentos
+          - name: contenido
+            label: Documentos y revista
+            widget: object
+            fields:
+              - name: estatutos
+                label: Estatutos vigentes
+                widget: file
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 20971520
+              - name: reglamento
+                label: Reglamento interno
+                widget: file
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 20971520
+              - name: revista
+                label: Revista AIME · PDF principal
+                widget: file
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 20971520
+              - name: portadaRevista
+                label: Revista AIME · portada
+                widget: image
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 12582912
+              - name: edicionRevista
+                label: Revista AIME · edición
+                widget: string
+                required: true
+              - name: resumenRevista
+                label: Revista AIME · descripción
+                widget: text
+                required: true
+              - name: boletinPiimu
+                label: Boletín de la página PIIMU
+                widget: file
+                required: true
+                choose_url: false
+                media_library:
+                  config:
+                    max_file_size: 20971520
+              - name: publicaciones
+                label: Ediciones y documentos adicionales
+                widget: list
+                summary: '{{fields.titulo}}'
+                label_singular: publicación
+                required: false
+                default: []
+                fields:
+                  - name: id
+                    label: Identificador
+                    widget: uuid
+                  - name: titulo
+                    label: Título
+                    widget: string
+                    required: true
+                  - name: edicion
+                    label: Edición o fecha
+                    widget: string
+                    required: false
+                  - name: descripcion
+                    label: Descripción
+                    widget: text
+                    required: false
+                  - name: archivo
+                    label: Archivo
+                    widget: file
+                    required: true
+                    choose_url: false
+                    media_library:
+                      config:
+                        max_file_size: 20971520
+                  - name: portada
+                    label: Imagen de portada
+                    widget: image
+                    required: false
+                    choose_url: false
+                    media_library:
+                      config:
+                        max_file_size: 12582912
+                  - name: publicar
+                    label: Publicar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: retirar
+                    label: Retirar desde
+                    widget: datetime
+                    required: false
+                    default: ''
+                    picker_utc: false
+                    hint: >-
+                      Hora local del navegador. Para ingresar hora de Ecuador continental, usa UTC−05:00 en tu
+                      equipo.
+                  - name: archivado
+                    label: Archivar sin borrar
+                    widget: boolean
+                    default: false
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 82
+  strip_metadata: true
+  width: 1440

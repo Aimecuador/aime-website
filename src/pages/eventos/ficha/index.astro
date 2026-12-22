@@ -1,0 +1,22 @@
+---
+import Layout from '@/layouts/Layout.astro'
+---
+
+<Layout
+  title="Ficha del evento | AIME"
+  description="Información e inscripción para eventos de AIME."
+>
+  <main class="container py-12">
+    <a class="mb-6 inline-block underline" href="/eventos/">Volver a eventos</a
+    ><p>Evento no disponible.</p>
+  </main>
+</Layout>
+
+<script is:inline data-astro-rerun>
+  {
+    const id = new URLSearchParams(location.search).get('id')
+    if (id && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) {
+      location.replace('/eventos/e-' + id.toLowerCase() + '/')
+    }
+  }
+</script>

@@ -1,9 +1,4 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
+import { Desplegable } from '@/components/ui/Desplegable'
 import { Users, Award, Shield, Leaf, Lightbulb, Heart } from 'lucide-react'
 
 const valoresYPrincipios = [
@@ -53,16 +48,15 @@ const valoresYPrincipios = [
 
 export function AccordionValores() {
   return (
-    <Accordion type="multiple" className="w-full">
+    <div className="w-full">
       {valoresYPrincipios.map((valor) => {
         const Icon = valor.icon
         return (
-          <AccordionItem
+          <Desplegable
             key={valor.id}
-            value={valor.id}
-            className="mb-4 overflow-hidden rounded-lg border"
-          >
-            <AccordionTrigger className="group bg-muted/50 px-6 py-4 hover:bg-muted hover:no-underline">
+            clase="mb-4 overflow-hidden rounded-lg border"
+            cabecera="group bg-muted/50 px-6 py-4 hover:bg-muted hover:no-underline"
+            titulo={
               <div className="flex items-center gap-4">
                 <div className="text-primary transition-colors duration-300 group-hover:text-primary/80">
                   <Icon className="h-10 w-10" />
@@ -71,13 +65,14 @@ export function AccordionValores() {
                   {valor.title}
                 </h3>
               </div>
-            </AccordionTrigger>
-            <AccordionContent className="px-6 py-4 text-base text-gray-700">
+            }
+          >
+            <div className="px-6 py-4 text-base text-gray-700">
               <p className="pl-14">{valor.description}</p>
-            </AccordionContent>
-          </AccordionItem>
+            </div>
+          </Desplegable>
         )
       })}
-    </Accordion>
+    </div>
   )
 }

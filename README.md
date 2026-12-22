@@ -1,4 +1,16 @@
-# Astro Starter Kit: Basics
+# Web de AIME con Astro y Decap CMS
+
+## Edición local
+
+En Windows, abre **Iniciar-AIME.cmd** y espera a que Astro muestre la dirección local. Abre [el panel](http://127.0.0.1:4322/admin/) para editar y [la portada](http://127.0.0.1:4322/) para revisar el resultado. Mantén la ventana abierta mientras trabajas.
+
+Para iniciar manualmente, ejecuta `npm ci` y `npm run dev` desde la raíz del repositorio, y `npm run cms` en otra terminal. El editor usa el puerto 8082 para guardar en esta copia. La demostración de PROPUESTA-DECAP usa otros puertos.
+
+Los cambios se guardan en `src/content/` y los adjuntos en `public/uploads/`. Revisa los archivos con `git status -sb` y comprueba que estás en `feature/cms` antes de registrar cambios. El repositorio es público. Usa únicamente material apto para difusión.
+
+El flujo de revisión de `feature/cms` compila y guarda un artefacto. La publicación por FTPS corresponde al flujo de `main`.
+
+## Astro Starter Kit
 
 ```sh
 npm create astro@latest -- --template basics

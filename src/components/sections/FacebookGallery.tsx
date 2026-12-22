@@ -3,131 +3,120 @@ import {
   fetchFacebookPosts,
 } from '@/services/facebookPosts'
 import { useEffect, useState } from 'react'
-import { Skeleton } from '@/components/ui/skeleton'
 import { ImageModal } from '../ui/image-modal'
 import { Button } from '../ui/button'
-import type { FacebookPost } from 'types'
 
-interface FacebookGalleryProps {
-  limit?: number
-  initialVisibleCount?: number
-}
+const archivo = [
+  [
+    'ii-seminario-de-geotecnia-y-mecanica-de-rocas-2025',
+    'Seminario de Geotecnia y Mecánica de Rocas',
+  ],
+  [
+    'resultados-laboratorio-social-innovacion',
+    'Laboratorio Social de Innovación',
+  ],
+  [
+    'iv-taller-multisectorial-gobernanza-ibarra',
+    'Taller de gobernanza en Ibarra',
+  ],
+  [
+    'iii-taller-multisectorial-sobre-gobernanza-en-el-sector-minero',
+    'Taller de gobernanza del sector minero',
+  ],
+  ['xix-encuentro-anual-de-mineria-enaep-2024', 'Encuentro Anual de Minería'],
+  [
+    'revision-tecnica-del-estandar-consolidado-para-mineria',
+    'Revisión técnica del estándar de minería',
+  ],
+].map(([archivo, alt]) => ({
+  src: '/images/eventos/' + archivo + '.webp',
+  alt,
+}))
 
 export function FacebookGallery({
   limit,
   initialVisibleCount = 16,
-}: FacebookGalleryProps) {
-  const [galleries, setGalleries] = useState<string[][]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
-  const [selectedImage, setSelectedImage] = useState<string | null>(null)
-  const [visibleCount, setVisibleCount] = useState<number>(initialVisibleCount)
+}: {
+  limit?: number
+  initialVisibleCount?: number
+}) {
+  const [automaticas, setAutomaticas] = useState<typeof archivo>([])
+  const [fallidas, setFallidas] = useState<string[]>([])
+  const [seleccion, setSeleccion] = useState<(typeof archivo)[number]>()
+  const [cantidad, setCantidad] = useState(initialVisibleCount)
 
   useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        setLoading(true)
-        const posts = await fetchFacebookPosts()
-
-        const galleryImages = posts
-          .map((post: FacebookPost) => extractGalleryImages(post))
-          .filter((imgs: string[]) => imgs.length > 0)
-
-        setGalleries(galleryImages)
-        setLoading(false)
-      } catch (error) {
-        console.error('Error fetching Facebook posts:')
-        setError(
-          'No se pudieron cargar las imágenes. Intente nuevamente más tarde.',
-        )
-        setLoading(false)
-      }
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 8000)
+    fetchFacebookPosts(controller.signal)
+      .then((posts) => {
+        if (controller.signal.aborted) return
+        const fotos = posts
+          .flatMap((post) =>
+            extractGalleryImages(post).map((src) => ({
+              src,
+              alt: 'Foto de una publicación de AIME',
+            })),
+          )
+          .filter((item) => {
+            try {
+              return new URL(item.src).protocol === 'https:'
+            } catch {
+              return false
+            }
+          })
+        setAutomaticas([
+          ...new Map(fotos.map((foto) => [foto.src, foto])).values(),
+        ])
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timeout))
+    return () => {
+      controller.abort()
+      clearTimeout(timeout)
     }
-
-    fetchPosts()
   }, [])
-
-  if (loading) {
-    return (
-      <>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {[...Array(initialVisibleCount)].map((_, index) => (
-            <Skeleton key={index} className="aspect-square w-full rounded-md" />
-          ))}
-        </div>
-      </>
-    )
-  }
-
-  if (error) {
-    return (
-      <div className="py-10 text-center text-red-500">
-        <p>{error}</p>
-        <p>Por favor, inténtelo de nuevo más tarde.</p>
-      </div>
-    )
-  }
-
-  // Aplanar todas las galerías en un solo array de imágenes
-  const allImages = galleries.flat()
-
-  // Limitar las imágenes solo si se proporciona un límite
-  const maxImages = limit ? allImages.slice(0, limit) : allImages
-
-  // Controlar la cantidad de imágenes visibles actualmente
-  const imagesToShow = maxImages.slice(0, visibleCount)
-
-  // Determinar si hay más imágenes para mostrar
-  const hasMoreImages = visibleCount < maxImages.length
-
-  const handleShowMore = () => {
-    setVisibleCount((prev) => Math.min(prev + 16, maxImages.length))
-  }
-
+  const fotos = [...automaticas, ...archivo].filter(
+    (foto) => !fallidas.includes(foto.src),
+  )
+  const disponibles = limit ? fotos.slice(0, limit) : fotos
   return (
     <>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-        {imagesToShow.map((src, i) => (
-          <article
-            key={i}
-            aria-label={`Imagen ${i + 1}`}
-            tabIndex={0}
-            onClick={() => setSelectedImage(src)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                setSelectedImage(src)
-              }
-            }}
+        {disponibles.slice(0, cantidad).map((foto) => (
+          <button
+            type="button"
+            key={foto.src}
             className="group relative aspect-square cursor-pointer overflow-hidden rounded-md"
+            onClick={() => setSeleccion(foto)}
           >
             <img
-              src={src || '/placeholder.svg'}
-              alt={`Imagen ${i + 1}`}
-              className="h-full w-full rounded-md object-cover transition-transform duration-500 group-hover:scale-110"
+              src={foto.src}
+              alt={foto.alt}
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               loading="lazy"
+              onError={() => {
+                setFallidas((prev) => [...prev, foto.src])
+                setSeleccion((prev) =>
+                  prev?.src === foto.src ? undefined : prev,
+                )
+              }}
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-          </article>
+          </button>
         ))}
       </div>
-
-      {hasMoreImages && (
+      {disponibles.length > cantidad && (
         <div className="mt-6 flex justify-center">
-          <Button
-            onClick={handleShowMore}
-            variant="outline"
-            className="hover:bg-primary-dark rounded-md bg-primary px-8 py-2 text-white transition-colors"
-          >
+          <Button variant="outline" onClick={() => setCantidad((n) => n + 16)}>
             Mostrar más imágenes
           </Button>
         </div>
       )}
-
-      {selectedImage && (
+      {seleccion && (
         <ImageModal
-          src={selectedImage}
-          alt="Imagen ampliada"
-          onClose={() => setSelectedImage(null)}
+          src={seleccion.src}
+          alt={seleccion.alt}
+          onClose={() => setSeleccion(undefined)}
         />
       )}
     </>

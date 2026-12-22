@@ -1,0 +1,13 @@
+{
+  "id": "documentos",
+  "contenido": {
+    "estatutos": "/documentos/ESTATUTOS AIME 2023 DEFINITIVO.pdf",
+    "reglamento": "/documentos/REGLAMENTO INTERNO DE LA AIME.pdf",
+    "revista": "/documentos/revista.pdf",
+    "portadaRevista": "/images/revista/revista-aime.jpg",
+    "edicionRevista": "Edición 2025",
+    "resumenRevista": "Nuestra revista digital con artículos técnicos, entrevistas a profesionales destacados y las últimas innovaciones en el sector minero ecuatoriano.",
+    "boletinPiimu": "/documentos/Boletin No.001 AIME 2025.pdf",
+    "publicaciones": []
+  }
+}

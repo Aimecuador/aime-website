@@ -1,14 +1,14 @@
 import type { FacebookPost } from 'types'
 
-export async function fetchFacebookPosts() {
+export async function fetchFacebookPosts(signal?: AbortSignal) {
   const url =
     'https://raw.githubusercontent.com/Aimecuador/AimeFacebookPosts/refs/heads/main/posts.json'
 
   try {
-    const response = await fetch(url)
+    const response = await fetch(url, { signal })
     const data: FacebookPost[] = await response.json()
 
-    if (!response.ok) {
+    if (!response.ok || !Array.isArray(data)) {
       throw new Error('Error al obtener las publicaciones')
     }
 
@@ -21,7 +21,7 @@ export async function fetchFacebookPosts() {
 export function extractGalleryImages(post: FacebookPost): string[] {
   const images: string[] = []
 
-  if (!post.attachments?.data) return images
+  if (!post.attachments?.data) return post.full_picture ? [post.full_picture] : images
 
   for (const attachment of post.attachments.data) {
     if (attachment.type === 'photo' && attachment.media?.image?.src) {
@@ -37,7 +37,7 @@ export function extractGalleryImages(post: FacebookPost): string[] {
     }
   }
 
-  return images
+  return images.length || !post.full_picture ? images : [post.full_picture]
 }
 
 export async function getLastPost() {

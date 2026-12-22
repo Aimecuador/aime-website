@@ -1,72 +1,21 @@
 ---
 import Layout from '@/layouts/Layout.astro'
-import { Image } from 'astro:assets'
+import { ArticuloBlog } from '@/components/sections/ArticuloBlog'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
-import { ArrowLeft, Calendar, User, Tag } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 
-export const blogPosts = [
-  {
-    id: 1,
-    title: 'Congreso Universitario de Minería Ecuamining, Salinas 2024',
-    date: '30 de octubre de 2024',
-    author: 'Equipo AIME',
-    categories: ['Eventos', 'Educación', 'Minería Sostenible'],
-    slug: 'aime-congreso-ecuamining-salinas-2024',
-    imageUrl: '/images/blogs/congreso-ecuamining.webp',
-  },
-  {
-    id: 2,
-    title:
-      'AIME y Viceministerio de Minas fortalecen la minería responsable en Ecuador',
-    date: '25 de octubre de 2024',
-    author: 'Equipo AIME',
-    categories: ['Cooperación Institucional', 'Minería Responsable'],
-    slug: 'aime-viceministerio-mineria-responsable-ecuador',
-    imageUrl: '/images/blogs/mineria-responsable.webp',
-  },
-  {
-    id: 3,
-    title:
-      'Impulso a la minería responsable: Reflexiones del I Simposio Internacional sobre el potencial minero de Ecuador',
-    date: '11 de octubre de 2024',
-    author: 'Equipo AIME',
-    categories: ['Simposio', 'Minería Sostenible', 'Marco Legal'],
-    slug: 'impulso-mineria-responsable-simposio-ecuador',
-    imageUrl: '/images/blogs/simposio-internacional.webp',
-  },
-  {
-    id: 4,
-    title:
-      'Explorando la innovación y el conocimiento en el II Seminario de Geotecnia y Mecánica de Rocas',
-    date: '28 de noviembre de 2024',
-    author: 'Equipo AIME',
-    categories: ['Seminarios', 'Geotecnia', 'Innovación'],
-    slug: 'innovacion-seminario-geotecnia-mecanica-rocas',
-    imageUrl: '/images/blogs/seminario-geotecnia.webp',
-  },
-]
-
-export function getStaticPaths() {
-  return blogPosts.map((post) => ({
-    params: { slug: post.slug },
+import { leerBlog } from '@/lib/publicaciones'
+export async function getStaticPaths() {
+  const articulos = await leerBlog()
+  return articulos.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, prevPost: articulos[i - 1], nextPost: articulos[i + 1] },
   }))
 }
-
-const { slug } = Astro.params
-const post = blogPosts.find((post) => post.slug === slug)
-
-if (!post) {
-  return Astro.redirect('/404')
-}
-
-// Encontrar índice del post actual para navegación
-const currentIndex = blogPosts.findIndex((p) => p.slug === slug)
-const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null
-const nextPost =
-  currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null
+const { post, prevPost, nextPost } = Astro.props
 ---
 
-<Layout title={`${post.title} | AIME`} description={post.title}>
+<Layout title={`${post.titulo} | AIME`} description={post.titulo}>
   <main class="container mx-auto py-12">
     <div class="mb-8">
       <ButtonLink href="/blog" variant="ghost" class="group">
@@ -77,46 +26,22 @@ const nextPost =
       </ButtonLink>
     </div>
 
-    <article class="mx-auto max-w-4xl">
-      <header class="mb-8 text-center">
-        <h1 class="mb-8 text-3xl font-bold md:text-4xl">{post.title}</h1>
-        <div
-          class="flex flex-wrap items-center justify-center gap-4 text-muted-foreground"
-        >
-          <div class="flex items-center">
-            <Calendar className="mr-2 h-4 w-4 text-primary" />
-            <span>{post.date}</span>
-          </div>
-          <div class="flex items-center">
-            <User className="mr-2 h-4 w-4 text-primary" />
-            <span>{post.author}</span>
-          </div>
-          <div class="flex items-center">
-            <Tag className="mr-2 h-4 w-4 text-primary" />
-            <span>{post.categories.join(', ')}</span>
-          </div>
-        </div>
-      </header>
+    <ArticuloBlog
+      titulo={post.titulo}
+      fecha={post.fecha}
+      autor={post.autor || 'Equipo AIME'}
+      categorias={post.categorias || ''}
+      imagen={post.imagen}
+      resumen={post.resumen || undefined}
+      contenido={post.contenido || undefined}
+    />
 
-      <div class="mb-8">
-        <div
-          class="relative mx-auto w-full max-w-4xl overflow-hidden rounded-lg pt-5 shadow-md"
-        >
-          <Image
-            src={post.imageUrl}
-            alt={post.title}
-            width={1200}
-            height={800}
-            class="h-auto w-full object-contain"
-          />
-        </div>
-      </div>
-
+    <div class="mx-auto max-w-4xl">
       <div class="mt-12 flex justify-between">
         {
           prevPost && (
             <ButtonLink
-              href={`/blog/${prevPost.slug}`}
+              href={`/blog/${prevPost.id}`}
               variant="outline"
               class="group"
             >
@@ -129,7 +54,7 @@ const nextPost =
         {
           nextPost && (
             <ButtonLink
-              href={`/blog/${nextPost.slug}`}
+              href={`/blog/${nextPost.id}`}
               variant="outline"
               class="group ml-auto"
             >
@@ -139,6 +64,6 @@ const nextPost =
           )
         }
       </div>
-    </article>
+    </div>
   </main>
 </Layout>

@@ -1,32 +1,12 @@
 ---
+import MineriaEntradas from '@/components/sections/MineriaEntradas'
 import Layout from '@/layouts/Layout.astro'
 import { Image } from 'astro:assets'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
 import { Play, Calendar, Users, ExternalLink, Youtube } from 'lucide-react'
-
-const temporadas = [
-  {
-    numero: 'Primera',
-    fecha: '23 de septiembre de 2021',
-    descripcion:
-      'Marcó el lanzamiento del programa con entrevistas y paneles sobre la situación de la minería en el país, sus desafíos y oportunidades.',
-    imagen: '/placeholder.svg?height=200&width=400&text=Primera+Temporada',
-  },
-  {
-    numero: 'Segunda',
-    fecha: '8 de febrero de 2022',
-    descripcion:
-      'Se transmitió todos los martes a las 19h00 a través de Facebook Live, consolidando el programa como un referente de educación minera digital.',
-    imagen: '/placeholder.svg?height=200&width=400&text=Segunda+Temporada',
-  },
-  {
-    numero: 'Tercera',
-    fecha: 'Octubre de 2023',
-    descripcion:
-      'Con una frecuencia quincenal, mantuvo el enfoque técnico y educativo, e integró nuevas temáticas como transición energética, innovación y responsabilidad social.',
-    imagen: '/placeholder.svg?height=200&width=400&text=Tercera+Temporada',
-  },
-]
+import { leerSeccion } from '@/lib/publicaciones'
+const mineria = await leerSeccion('mineria')
+const contacto = await leerSeccion('contacto')
 ---
 
 <Layout
@@ -49,42 +29,25 @@ const temporadas = [
         <div>
           <div class="mb-6 flex items-center gap-4">
             <Image
-              src="/images/mineria-para-todos/logo.jpeg"
+              src={mineria.logo}
               alt="Logo Minería para Todos"
               width={90}
               height={90}
               class="h-[90px] w-[90px] object-cover"
             />
-            <h2 class="text-3xl font-bold">¿Qué es Minería para Todos?</h2>
+            <h2 class="text-3xl font-bold">{mineria.titulo}</h2>
           </div>
           <div class="space-y-4">
-            <p>
-              <strong>Minería para Todos</strong> es un programa de divulgación técnica
-              y científica creado por la Asociación de Ingenieros de Minas del Ecuador
-              (AIME), con el respaldo de la Escuela Superior Politécnica del Litoral
-              (ESPOL).
-            </p>
-            <p>
-              Su objetivo principal es acercar el conocimiento del sector minero
-              a toda la ciudadanía, generando espacios de diálogo con expertos
-              nacionales e internacionales para compartir experiencias, buenas
-              prácticas y avances tecnológicos que contribuyen a una minería
-              responsable y sostenible en el país.
-            </p>
-            <p>
-              A lo largo de sus temporadas, el programa ha contado con la
-              participación de representantes de la academia, empresas privadas,
-              instituciones públicas, gremios y comunidades, fomentando el
-              entendimiento de la minería como una actividad estratégica para el
-              desarrollo del Ecuador.
-            </p>
+            <p>{mineria.intro}</p>
+            <p>{mineria.objetivo}</p>
+            <p>{mineria.participacion}</p>
           </div>
           <div class="mt-8 flex flex-wrap gap-4">
             <ButtonLink href="#episodios" size="lg">
               <Play className="mr-2 h-4 w-4" /> Ver episodios
             </ButtonLink>
             <ButtonLink
-              href="https://www.youtube.com/@asociaciondeingenierosdemi7834"
+              hidden={!contacto.youtube} href={contacto.youtube || ''}
               variant="outline"
               size="lg"
               target="_blank"
@@ -95,7 +58,7 @@ const temporadas = [
         </div>
         <div class="relative h-[400px] overflow-hidden shadow-xl">
           <Image
-            src="/images/mineria-para-todos/MPT-Hero.jpg"
+            src={mineria.portada}
             alt="Minería para Todos"
             width={800}
             height={400}
@@ -115,29 +78,11 @@ const temporadas = [
           Evolución
         </span>
       </div>
-      <h2 class="mb-8 flex items-center text-3xl font-bold">
-        Temporadas
-      </h2>
+      <h2
+        class="mb-8 flex items-center text-3xl font-bold"
+      >{mineria.tituloTemporadas}</h2>
 
-      <div class="grid gap-6 md:grid-cols-3">
-        {
-          temporadas.map((temporada) => (
-            <article class="flex flex-col gap-4 overflow-hidden border p-4 shadow-md transition-all duration-300 hover:shadow-xl rounded-md">
-              <div>
-                <h3 class="text-xl font-bold">
-                  {temporada.numero} Temporada
-                </h3>
-              </div>
-
-              <div class="flex items-center gap-2 text-sm">
-                <Calendar className="mr-2 h-4 w-4 text-primary" />
-                Inicio: {temporada.fecha}
-              </div>
-              <p>{temporada.descripcion}</p>
-            </article>
-          ))
-        }
-      </div>
+      <MineriaEntradas grupo="temporadas" entradas={mineria.temporadas} />
     </section>
 
     {/* Episodios */}
@@ -153,13 +98,13 @@ const temporadas = [
         </div>
         <h2 class="mb-8 flex items-center text-3xl font-bold">
           <Play className="mr-3 h-8 w-8 text-primary" />
-          Episodios
+          <span>{mineria.tituloEpisodios}</span>
         </h2>
 
         <div class="grid items-center gap-12 md:grid-cols-2">
           <div class="group relative aspect-video overflow-hidden shadow-lg">
             <Image
-              src="/images/mineria-para-todos/video-preview.jpg"
+              src={mineria.miniatura}
               alt="Minería para Todos Video"
               width={800}
               height={450}
@@ -169,7 +114,7 @@ const temporadas = [
               class="absolute inset-0 flex items-center justify-center rounded-md bg-black/50"
             >
               <ButtonLink
-                href="https://www.facebook.com/AimeEcuador/videos/550865692879305"
+                hidden={!contacto.facebookVideo} href={contacto.facebookVideo || ''}
                 size="lg"
                 class="bg-primary text-white transition-transform duration-300 hover:scale-110 hover:bg-primary/90"
                 target="_blank"
@@ -180,31 +125,26 @@ const temporadas = [
           </div>
 
           <div>
-            <h3 class="mb-4 text-2xl font-bold">
-              Playlist completa en YouTube
-            </h3>
+            <h3
+              class="mb-4 text-2xl font-bold"
+            >{mineria.tituloPlaylist}</h3>
             <div class="space-y-4">
               <div class="flex items-start gap-3">
                 <Play className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <p>Más de 20 episodios con expertos del sector minero</p>
+                <p>{mineria.episodiosTexto}</p>
               </div>
               <div class="flex items-start gap-3">
                 <Users className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <p>
-                  Entrevistas con profesionales nacionales e internacionales
-                </p>
+                <p>{mineria.entrevistas}</p>
               </div>
               <div class="flex items-start gap-3">
                 <Calendar className="mt-1 h-5 w-5 flex-shrink-0 text-primary" />
-                <p>
-                  Contenido organizado por temporadas para facilitar su
-                  visualización
-                </p>
+                <p>{mineria.organizacion}</p>
               </div>
             </div>
             <div class="mt-8">
               <ButtonLink
-                href="https://www.youtube.com/playlist?list=PLmbzm9HyfWz2sOzDknmHskhq7NC6ZC7wI"
+                hidden={!contacto.youtubeLista} href={contacto.youtubeLista || ''}
                 size="lg"
                 variant="outline"
                 target="_blank"
@@ -214,6 +154,9 @@ const temporadas = [
             </div>
           </div>
         </div>
+      </div>
+      <div class="container mx-auto">
+        <MineriaEntradas grupo="episodios" entradas={mineria.episodios} />
       </div>
     </section>
 
@@ -227,9 +170,9 @@ const temporadas = [
           Acceso
         </span>
       </div>
-      <h2 class="mb-8 flex items-center text-3xl font-bold">
-        ¿Dónde verlo?
-      </h2>
+      <h2
+        class="mb-8 flex items-center text-3xl font-bold"
+      >{mineria.tituloAcceso}</h2>
 
       <div class="rounded-xl bg-muted p-8 shadow-md">
         <div class="flex flex-col items-center gap-8 md:flex-row">
@@ -241,13 +184,10 @@ const temporadas = [
             </div>
           </div>
           <div class="flex-grow text-center md:text-left">
-            <h3 class="mb-2 text-xl font-bold">Canal oficial de YouTube</h3>
-            <p class="mb-4 text-lg">
-              Todos los episodios están disponibles en nuestro canal oficial.
-              Suscríbete para no perderte ningún contenido nuevo.
-            </p>
+            <h3 class="mb-2 text-xl font-bold">{mineria.tituloCanal}</h3>
+            <p class="mb-4 text-lg">{mineria.canalTexto}</p>
             <ButtonLink
-              href="https://www.youtube.com/@asociaciondeingenierosdemi7834"
+              hidden={!contacto.youtube} href={contacto.youtube || ''}
               size="lg"
               target="_blank"
             >

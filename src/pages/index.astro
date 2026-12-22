@@ -1,140 +1,15 @@
 ---
+import Agenda from '@/components/eventos/Agenda'
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
 import { Image } from 'astro:assets'
-import { LogoMarquee } from '@/components/LogoMarquee'
+import { Organizaciones } from '@/components/sections/ContenidoListas'
 import FacebookNoticias from '@/components/sections/FacebookNoticias'
 
-const companyLogos = [
-  {
-    name: 'Maccaferri logo',
-    image: '/images/convenios/empresas-adherentes/maccaferri.jpg',
-    href: 'https://www.maccaferri.com/',
-  },
-  {
-    name: 'Tecnovoladuras logo',
-    image: '/images/convenios/empresas-adherentes/tecnovoladuras.png',
-    href: 'https://tecnovoladuras.com/',
-  },
-  {
-    name: 'Ideal Alambrec logo',
-    image: '/images/convenios/empresas-adherentes/ideal-alambrec-latest.png',
-    href: 'https://idealalambrec.bekaert.com/soluciones-para-la-construccion/mineria',
-  },
-  {
-    name: 'Teincomin logo',
-    image: '/images/convenios/empresas-adherentes/teincomin.png',
-    href: 'https://teincomin.com/web/',
-  },
-]
-
-const interinstitutionalAgreements = [
-  {
-    name: 'Gobierno Autónomo Descentralizado Municipal del Cantón Ibarra',
-    image: '/images/convenios/interinstitucionales/municipio-Ibarra.png',
-    href: 'https://www.ibarra.gob.ec/site/el-gad-municipal/',
-    marginLeft: 10,
-  },
-  {
-    name: 'Facultad de Ingeniería en Geología, Minas, Petróleos y Ambiental de la Universidad Central del Ecuador',
-    image: '/images/convenios/interinstitucionales/figempa.png',
-    href: 'https://www.uce.edu.ec/web/figempa',
-    marginLeft: 40,
-  },
-  {
-    name: 'RUDN University',
-    image: '/images/convenios/interinstitucionales/rudn-university.png',
-    href: 'https://www.rudn.ru/',
-    scale: 0.8,
-    marginLeft: 20,
-  },
-  {
-    name: 'Escuela Superior Politécnica del Litoral',
-    image: '/images/convenios/cooperacion/espol.png',
-    href: 'https://www.espol.edu.ec/es',
-    marginLeft: 20,
-  },
-  {
-    name: 'Seguridad y Salud Ocupacional',
-    image: '/images/convenios/interinstitucionales/consisso.png',
-    href: 'https://consisso.com/',
-    marginLeft: 40,
-  },
-  {
-    name: 'Instituto de Investigación Geológico y Energético',
-    image: '/images/convenios/interinstitucionales/iige.jpeg',
-    href: 'https://www.geoenergia.gob.ec/',
-    scale: 0.8,
-  },
-]
-
-const cooperationAgreements = [
-  {
-    name: 'Alianza para el Emprendimiento e Innovación',
-    image:
-      '/images/convenios/cooperacion/alianza-emprendimiento-innovacion.png',
-    href: 'https://www.aei.ec/',
-  },
-  {
-    name: 'CAMIPE',
-    image: '/images/convenios/cooperacion/camipe.png',
-    scale: 1.2,
-    marginLeft: 40,
-  },
-  {
-    name: 'QCS Servicios Profesionales',
-    image: '/images/convenios/cooperacion/qcs.png',
-    href: 'https://qcs.com.ec/',
-    scale: 0.9,
-    marginLeft: 40,
-  },
-  {
-    name: 'Universidad Técnica de Machachi',
-    image: '/images/convenios/cooperacion/universidad-tecnica-de-machachi.png',
-    href: 'https://www.utmachala.edu.ec/portalwp/',
-    marginLeft: 40,
-  },
-  {
-    name: 'Cámara de la Pequeña Minería',
-    image:
-      '/images/convenios/cooperacion/camara-de-la-pequena-mineria-del-ecuador.png',
-    scale: 1.05,
-    marginLeft: 25,
-  },
-  {
-    name: 'Intermodal Solutions Group logo',
-    image: '/images/convenios/cooperacion/intermodal-solutions-group.jpg',
-    href: 'https://pittoship.com/',
-    scale: 1.1,
-    marginLeft: 30,
-  },
-  {
-    name: 'Cámara de la Industria de la Construcción',
-    image: '/images/convenios/interinstitucionales/camicon.png',
-    href: 'https://camicon.ec/web/',
-    scale: 0.75,
-  },
-  {
-    name: 'Women In Mining',
-    image: '/images/convenios/cooperacion/women-in-mining.jpg',
-    href: 'https://www.wimecuador.com/',
-  },
-  {
-    name: 'Universidad Nacional de Loja',
-    image: '/images/convenios/cooperacion/universidad-nacional-de-loja.png',
-    href: 'https://www.unl.edu.ec/',
-    scale: 0.9,
-    marginLeft: 30,
-  },
-  {
-    name: 'Ministerio de Energía y Minas',
-    image:
-      '/images/convenios/interinstitucionales/ministerio-de-energia-y-minas.png',
-    href: 'https://www.recursosyenergia.gob.ec/',
-    scale: 0.9,
-    marginLeft: 30,
-  },
-]
+import { leerSeccion, leerEventos } from '@/lib/publicaciones'
+const destacados = (await leerEventos()).filter(e => !e.historico && e.destacado).slice(0, 1)
+const institucion = await leerSeccion('institucion')
+const aliados = await leerSeccion('aliados')
 ---
 
 <Layout
@@ -153,119 +28,7 @@ const cooperationAgreements = [
         </h2>
       </div>
 
-      <div
-        class="mx-auto flex max-w-fit flex-col justify-center ring-1 ring-gray-200 opacity-0 translate-y-8 intersect:opacity-100 intersect:translate-y-0 transition-all duration-700 delay-200 md:flex-row md:ring-0"
-      >
-        <div class="relative flex justify-end overflow-hidden md:col-span-3">
-          <Image
-            src="/images/eventos/proximos-eventos/xi-cumbre.jpg"
-            alt="XI Cumbre Internacional Minera"
-            width={600}
-            height={400}
-            class="h-[400px] w-auto object-cover lg:h-[420px] xl:h-[450px]"
-          />
-          <div
-            class="absolute left-4 top-4 flex flex-col items-center rounded-xl bg-white/90 px-3 py-2 text-center shadow-lg md:hidden md:shadow-none"
-          >
-            <span
-              class="text-xs font-semibold uppercase tracking-wide text-muted-foreground"
-              >Sep</span
-            >
-            <span class="text-3xl font-bold text-foreground">03</span>
-          </div>
-        </div>
-        <div class="flex flex-col justify-center p-6 md:col-span-2">
-          <span
-            class="mb-2 inline-block w-fit rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary"
-          >
-            Próximo Evento
-          </span>
-          <h3
-            class="font-barlow mb-3 text-xl font-bold leading-tight sm:text-2xl lg:text-3xl"
-          >
-            XI Cumbre Internacional Minera
-          </h3>
-          <div class="mb-5 space-y-2">
-            <p class="flex items-center gap-2 text-sm text-muted-foreground">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-4 shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                ></path>
-              </svg>
-              3 - 4 Septiembre, 2026
-            </p>
-            <p class="flex items-center gap-2 text-sm text-muted-foreground">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-4 shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                ></path>
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-              Oro Verde - Machala, Ecuador
-            </p>
-            <button
-              type="button"
-              onclick="openModal('qr-modal')"
-              class="flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-4 shrink-0"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                stroke-width="1.8"
-              >
-                <rect x="3" y="3" width="7" height="7" rx="1.5" stroke-linejoin="round"></rect>
-                <rect x="14" y="3" width="7" height="4" rx="1.5" stroke-linejoin="round"></rect>
-                <rect x="14" y="11" width="4" height="7" rx="1.5" stroke-linejoin="round"></rect>
-                <rect x="3" y="14" width="4" height="7" rx="1.5" stroke-linejoin="round"></rect>
-                <rect x="9" y="14" width="3" height="3" rx="1"></rect>
-                <rect x="11" y="9" width="3" height="3" rx="1"></rect>
-                <rect x="9" y="3" width="3" height="3" rx="1"></rect>
-              </svg>
-              Escanear QR
-            </button>
-          </div>
-          <div class="flex gap-3">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSe8GeOR57ooTErqdS92xYdkW5ERGDKM0KyzgZrecbB11enEig/viewform?usp=publish-editor"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-white transition-all duration-300 hover:bg-primary/90"
-            >
-              Inscribirme
-            </a>
-            <button
-              onclick="openModal('poster-modal')"
-              class="inline-flex h-10 cursor-pointer items-center justify-center rounded-lg border border-input bg-background px-5 text-sm font-semibold transition-all duration-300 hover:bg-accent"
-            >
-              Ver poster
-            </button>
-          </div>
-        </div>
-      </div>
+      <Agenda eventos={destacados} vista="portada" client:load />
     </div>
   </section>
 
@@ -289,23 +52,13 @@ const cooperationAgreements = [
         <div
           class="flex max-w-[530px] flex-col items-start justify-center px-4"
         >
-          <h2 class="text-3xl text-left font-bold font-barlow text-primary">
-            Conozca a nuestro presidente
-          </h2>
-          <p class="mt-5 text-base leading-relaxed text-white">
-            En el marco de la Asociación de Ingenieros de Minas del Ecuador
-            (AIME), el liderazgo se consolida como un pilar esencial para
-            impulsar el desarrollo del país. <strong>El Ing. Flavio Granizo</strong>, presidente de la asociación, ha demostrado un firme compromiso
-            con la mejora continua y la innovación en el sector. Su destacada trayectoria
-            profesional, sumada a un sólido enfoque ético, lo convierte en un referente
-            clave para la defensa y el fortalecimiento de los intereses de los profesionales
-            de la industria.
-          </p>
+          <h2 class="text-3xl text-left font-bold font-barlow text-primary">{institucion.presidenciaTitulo}</h2>
+          <p class="mt-5 whitespace-pre-line text-base leading-relaxed text-white">{institucion.presidenciaTexto}</p>
         </div>
       </div>
       <div class="size-full">
         <Image
-          src="/images/home/presidente-aime.jpeg"
+          src={institucion.presidenciaFoto}
           alt="Presidente de AIME"
           width={1600}
           height={1800}
@@ -316,187 +69,37 @@ const cooperationAgreements = [
   </section>
 
   <!-- Convenios Interinstitucionales Section -->
-  <section class="md:pb-18 pb-10 pt-5">
+  {aliados.mostrarEmpresas !== 'no' && (
+    <section class="md:pb-18 pb-10 pt-5">
     <div class="container">
       <div class="mb-2 flex items-center justify-center space-x-2">
         <div class="h-1 w-10 bg-primary"></div>
         <span
           class="text-sm font-medium uppercase tracking-wider text-muted-foreground"
-        >
-          Nuestros Aliados
-        </span>
+        >{aliados.rotulo}</span>
         <div class="h-1 w-10 bg-primary"></div>
       </div>
       <div class="mb-8 flex items-center justify-center space-x-2 text-center">
-        <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl lg:text-5xl">
-          Empresas Adherentes
-        </h2>
+        <h2 class="text-3xl font-bold tracking-tighter sm:text-4xl lg:text-5xl">{aliados.tituloEmpresas}</h2>
       </div>
     </div>
-    <div
-      class="mt-14 grid grid-cols-2 items-center justify-items-center gap-6 bg-muted px-6 py-10 lg:flex lg:justify-center lg:gap-20"
-    >
-      {
-        companyLogos.map((logo, index) => (
-          <a
-            href={logo.href || '#'}
-            target={logo.href ? '_blank' : ''}
-            rel="noopener noreferrer"
-            class="transition-transform duration-[250ms] hover:-translate-y-1"
-          >
-            <Image
-              src={logo.image}
-              alt={logo.name}
-              loading="lazy"
-              width={150}
-              height={80}
-              class={`w-auto object-contain contrast-125 animate-duration-[800ms] ${index === 0 ? 'max-h-[60px]' : 'max-h-20'}`}
-              data-fade="up"
-            />
-          </a>
-        ))
-      }
-    </div>
-  </section>
+    <p class="container mx-auto text-center text-muted-foreground">{aliados.descripcionEmpresas}</p>
+    <Organizaciones grupo="empresas" entradas={aliados.empresas} />
+    </section>
+  )}
 
-  <section class="mb-14 pt-5">
+  {aliados.mostrarConvenios !== 'no' && (
+    <section class="mb-14 pt-5">
     <div class="container">
       <div class="mb-12 text-center">
         <h2
           class="text-[22px] font-bold tracking-tighter sm:text-3xl md:text-4xl"
-        >
-          Convenios Interinstitucionales
-        </h2>
-        <p class="mx-auto mt-4 max-w-3xl text-muted-foreground">
-          Establecemos alianzas estratégicas con entidades académicas y
-          gubernamentales para impulsar proyectos de investigación, formación y
-          desarrollo que beneficien al sector minero ecuatoriano.
-        </p>
+        >{aliados.tituloConvenios}</h2>
+        <p class="mx-auto mt-4 max-w-3xl text-muted-foreground">{aliados.descripcionConvenios}</p>
       </div>
     </div>
-    <LogoMarquee
-      logos={[...interinstitutionalAgreements, ...cooperationAgreements]}
-      client:load
-    />
-  </section>
+    <Organizaciones grupo="convenios" entradas={aliados.convenios} client:load />
+    </section>
+  )}
 
-  <!-- Modal: Inscribirme (QR) -->
-  <div
-    id="qr-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    onclick="closeModal('qr-modal')"
-  >
-    <div
-      class="relative max-w-sm rounded-2xl bg-white p-8 shadow-2xl"
-      id="qr-modal-content"
-    >
-      <button
-        onclick="closeModal('qr-modal')"
-        class="absolute -right-3 -top-3 flex size-8 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100"
-        aria-label="Cerrar"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-      <h3 class="mb-4 text-center text-lg font-bold">Inscripción</h3>
-      <p class="mb-4 text-center text-sm text-muted-foreground">
-        Escanea el código QR para inscribirte
-      </p>
-      <img
-        src="/images/eventos/proximos-eventos/qr-inscripcion.jpg"
-        alt="QR Inscripción"
-        class="mx-auto h-64 w-64 object-contain"
-      />
-    </div>
-  </div>
-
-  <!-- Modal: Ver poster -->
-  <div
-    id="poster-modal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-    onclick="closeModal('poster-modal')"
-  >
-    <div class="relative w-full max-w-3xl" onclick="event.stopPropagation()">
-      <button
-        onclick="closeModal('poster-modal')"
-        class="absolute -right-3 -top-3 z-10 flex size-8 items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100"
-        aria-label="Cerrar"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="size-4"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-      <img
-        src="/images/eventos/proximos-eventos/xi-cumbre-internacional-minera-poster.jpeg"
-        alt="Poster XI Cumbre Internacional Minera"
-        class="h-[85vh] w-auto mx-auto rounded-2xl shadow-2xl"
-      />
-    </div>
-  </div>
-
-  <script is:inline>
-    const modalContent = document.getElementById('qr-modal-content')
-    modalContent?.addEventListener('click', (e) => {
-      e.stopPropagation()
-    })
-
-    function openModal(id) {
-      document.getElementById(id)?.classList.remove('hidden')
-      document.getElementById(id)?.classList.add('flex')
-      document.body.classList.add('overflow-hidden')
-    }
-
-    function closeModal(id) {
-      document.getElementById(id)?.classList.add('hidden')
-      document.getElementById(id)?.classList.remove('flex')
-      document.body.classList.remove('overflow-hidden')
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('[id$="-modal"]').forEach((el) => {
-          if (!el.classList.contains('hidden')) {
-            closeModal(el.id)
-          }
-        })
-      }
-    })
-
-    const images = document.querySelectorAll('img[data-fade="up"]')
-    if (images.length) {
-      const observer = new window.IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('animate-fade-up')
-              observer.unobserve(entry.target)
-            }
-          })
-        },
-        { threshold: 0.3 },
-      )
-      images.forEach((img) => observer.observe(img))
-    }
-  </script>
 </Layout>

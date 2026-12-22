@@ -39,7 +39,7 @@ Options -Indexes
 # ----------------------------------------------------------------------
 # Bloquear rutas comunes de CMS y escaneos maliciosos
 # ----------------------------------------------------------------------
-RedirectMatch 403 ^/(wp-admin|wp-login|xmlrpc\.php|administrator|admin|cpanel|phpmyadmin|setup|server-status|webmail|webdav|\.git|\.svn|\.env)
+RedirectMatch 403 ^/(wp-admin|wp-login|xmlrpc\.php|administrator|cpanel|phpmyadmin|setup|server-status|webmail|webdav|\.git|\.svn|\.env)
 
 # ----------------------------------------------------------------------
 # Bloquear bots maliciosos conocidos (user-agents)

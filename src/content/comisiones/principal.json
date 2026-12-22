@@ -1,0 +1,63 @@
+{
+  "id": "comisiones",
+  "contenido": {
+    "comisiones": [
+      {
+        "id": "legal",
+        "titulo": "Comisión Legal",
+        "director": "Dr. FERNANDO VILLAMAR",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Especialidades Legal y Responsabilidad Social",
+        "descripcion": "La Comisión Legal de la Asociación de Ingenieros de Minas del Ecuador tiene como objetivo brindar asesoramiento jurídico y promover el cumplimiento del marco legal aplicable a la profesión y al ejercicio de la ingeniería en minas en el país.",
+        "funciones": "Asesorar legalmente a los miembros de la Asociación en temas relacionados con el ejercicio profesional, regulaciones mineras, derechos laborales y otros asuntos legales de interés gremial.\nMonitorear y analizar las reformas legales y normativas que afecten al sector minero y a la práctica profesional de la ingeniería en minas.\nProponer recomendaciones ante entidades públicas o privadas respecto a leyes, reglamentos y políticas que impacten al sector minero.\nPromover el conocimiento jurídico entre los asociados mediante charlas, capacitaciones y publicaciones sobre legislación minera, ambiental y profesional."
+      },
+      {
+        "id": "geotecnia",
+        "titulo": "Comisión de Geotecnia y Mecánica de Rocas",
+        "director": "Ing. DANIEL ALEGRÍA, Ing. LORENA VARGAS",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Geotecnia y Mecánica de Rocas",
+        "descripcion": "La Comisión de Geotecnia y Mecánica de Rocas de la Asociación de Ingenieros de Minas del Ecuador se enfoca en el análisis, evaluación y aplicación de conocimientos geotécnicos fundamentales para el diseño y estabilidad de excavaciones mineras subterráneas y a cielo abierto.",
+        "funciones": "Promover el intercambio técnico-científico entre los miembros sobre temas de geotecnia aplicada a la minería y mecánica de rocas.\nFomentar buenas prácticas en la caracterización geomecánica, estabilidad de taludes, sostenimiento de excavaciones y diseño de infraestructura minera.\nOrganizar capacitaciones, talleres y seminarios especializados en geotecnia minera y tecnologías emergentes del área.\nColaborar con instituciones académicas y técnicas en la generación y difusión de investigaciones aplicadas.\nAsesorar a los miembros de la Asociación en problemáticas geotécnicas que requieran criterio técnico especializado."
+      },
+      {
+        "id": "recursos",
+        "titulo": "Comisión de Recursos y Reservas",
+        "director": "Sin encargado",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Especialidades Recursos y Reservas Minerales",
+        "descripcion": "La Comisión de Recursos y Reservas de la Asociación de Ingenieros de Minas del Ecuador se encarga de fomentar el conocimiento, la aplicación de buenas prácticas y la estandarización en la estimación, clasificación y reporte de recursos y reservas minerales conforme a los marcos internacionales y normativas nacionales.",
+        "funciones": "Fomentar el desarrollo técnico y científico relacionado con la evaluación de depósitos minerales.\nOrganizar talleres técnicos y prácticos enfocados en temas como estimación de recursos y categorización de reservas.\nDifundir lineamientos éticos y técnicos para la certificación responsable de recursos y reservas.\nServir como espacio de consulta técnica para profesionales que participen en la elaboración de informes técnicos o evaluaciones de proyectos mineros.\nColaborar con autoridades y organismos técnicos en la definición y mejora de normativas nacionales relacionadas con recursos y reservas minerales."
+      },
+      {
+        "id": "ssa",
+        "titulo": "Comisión de SSA",
+        "director": "Ing. BYRON ANDRADE",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Seguridad, Salud y Ambiente SSA",
+        "descripcion": "La Comisión de Seguridad, Salud y Ambiente (SSA) de la Asociación de Ingenieros de Minas del Ecuador tiene como propósito fomentar una cultura minera segura y ambientalmente responsable, alineada con los estándares nacionales e internacionales.",
+        "funciones": "Promover buenas prácticas en seguridad industrial, salud ocupacional y gestión ambiental en operaciones mineras subterráneas y a cielo abierto.\nDifundir normativas, estándares y guías técnicas en materia de SSA aplicables al sector minero ecuatoriano.\nOrganizar talleres, capacitaciones y conversatorios sobre gestión de riesgos, controles operacionales, sistemas de gestión integrada y respuesta ante emergencias.\nImpulsar una minería preventiva, basada en la identificación de peligros, evaluación de riesgos y mejora continua."
+      },
+      {
+        "id": "tecnologia",
+        "titulo": "Comisión de Tecnología e Innovación",
+        "director": "Ing. MICHELLE ROMÁN",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Tecnología e Innovación CTET",
+        "descripcion": "La Comisión de Tecnología e Innovación de la Asociación de Ingenieros de Minas del Ecuador impulsa la incorporación de nuevas tecnologías, metodologías y procesos innovadores en la práctica minera, contribuyendo a una industria más eficiente, segura y sostenible.",
+        "funciones": "Organizar talleres, webinars y espacios de actualización tecnológica, orientados al fortalecimiento de competencias digitales y técnicas de los profesionales del sector.\nPromover proyectos de innovación aplicada y facilitar el vínculo entre la academia, la industria y los profesionales.\nIdentificar tendencias globales en tecnología minera y difundir información relevante entre los miembros de la Asociación.\nColaborar en el desarrollo de soluciones técnicas para mejorar la productividad, sostenibilidad y competitividad del sector minero nacional.\nImpulsar alianzas estratégicas con centros de investigación, universidades y empresas tecnológicas vinculadas a la minería."
+      },
+      {
+        "id": "peritos",
+        "titulo": "Comisión de Peritos",
+        "director": "Ing. DIANA AGUAL",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Peritaje Técnico",
+        "descripcion": "La Comisión de Peritos de la Asociación de Ingenieros de Minas del Ecuador tiene como finalidad fortalecer el rol de los ingenieros en minas como peritos técnicos en procesos judiciales, administrativos y consultorías especializadas dentro del ámbito minero.",
+        "funciones": "Promover la formación, actualización y acreditación de los ingenieros en minas como peritos técnicos ante entidades públicas y privadas.\nVelar por el cumplimiento ético y técnico en la elaboración de informes periciales, asegurando la objetividad, rigurosidad y respaldo normativo.\nOrganizar talleres, cursos y simulaciones prácticas sobre elaboración de peritajes, manejo de pruebas técnicas, normativas legales y participación en audiencias.\nColaborar con instituciones del Estado como la Función Judicial, el Ministerio de Energía y Minas, y otras, en procesos que requieran peritajes técnicos especializados."
+      },
+      {
+        "id": "auditores",
+        "titulo": "Comisión de Auditores Mineros",
+        "director": "Ing. EDISON VELOZ",
+        "cargo": "Director Ejecutivo Comisión Técnicas de Especialidades de Auditoría Minera",
+        "descripcion": "La Comisión de Auditores Mineros de la Asociación de Ingenieros de Minas del Ecuador tiene como objetivo fortalecer la práctica profesional de la auditoría técnica minera, promoviendo la calidad, transparencia y cumplimiento de estándares en proyectos y operaciones mineras a nivel nacional.",
+        "funciones": "Impulsar la capacitación continua en auditoría técnica minera, alineada a normativas nacionales e internacionales aplicables al sector.\nFomentar la formación y certificación de ingenieros en minas como auditores competentes para procesos de revisión técnica, cumplimiento normativo, evaluación de desempeño y control de calidad.\nOrganizar talleres, cursos y foros técnicos sobre procesos de auditoría, sistemas de gestión, revisión de informes técnicos y manejo de indicadores clave.\nEstablecer lineamientos y buenas prácticas para la elaboración de auditorías mineras integrales, incluyendo aspectos técnicos, ambientales, de seguridad y legales.\nBrindar asesoría especializada a los miembros interesados en desempeñarse como auditores o mejorar sus competencias en esta área."
+      }
+    ]
+  }
+}

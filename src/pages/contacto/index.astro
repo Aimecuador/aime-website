@@ -4,6 +4,8 @@ import { MapPin, Phone, Mail, Clock } from 'lucide-react'
 import GoogleMap from '@/components/sections/GoogleMap.astro'
 import { ContactForm } from '@/components/sections/ContactForm'
 import SocialIcons from '@/components/SocialIcons'
+import { leerSeccion } from '@/lib/publicaciones'
+const contacto = await leerSeccion('contacto')
 ---
 
 <Layout
@@ -35,40 +37,35 @@ import SocialIcons from '@/components/SocialIcons'
               <MapPin className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 class="font-medium">Dirección</h3>
-                <p class="text-muted-foreground">
-                  Av. Francisco de Orellana E4 -65 y 9 de Octubre, casa CIGMIPA,
-                  Quito, Ecuador{' '}
-                </p>
+                <p class="text-muted-foreground">{contacto.direccion}</p>
               </div>
             </div>
             <div class="flex items-start gap-4">
               <Phone className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 class="font-medium">Teléfono</h3>
-                <p class="text-muted-foreground">023238003 - 0968204060</p>
+                <p class="text-muted-foreground">{contacto.telefono}</p>
               </div>
             </div>
             <div class="flex items-start gap-4">
               <Mail className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 class="font-medium">Email</h3>
-                <p class="text-muted-foreground">secretaria@aimecuador.org</p>
+                <p class="text-muted-foreground">{contacto.correo}</p>
               </div>
             </div>
             <div class="flex items-start gap-4">
               <Clock className="mt-0.5 h-5 w-5 text-primary" />
               <div>
                 <h3 class="font-medium">Horario de Atención</h3>
-                <p class="text-muted-foreground">
-                  Lunes a Viernes: 9:00am - 17:00pm
-                </p>
+                <p class="text-muted-foreground">{contacto.horario}</p>
               </div>
             </div>
           </div>
 
           <div class="mt-8">
             <h3 class="mb-4 text-lg font-medium">Síguenos</h3>
-            <SocialIcons
+            <SocialIcons contacto={contacto}
               iconClassName="h-5 w-5"
               iconColor="text-gray-600 hover:text-primary"
             />

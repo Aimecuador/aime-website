@@ -1,9 +1,12 @@
 ---
+import Agenda from '@/components/eventos/Agenda'
+import { leerEventos } from '@/lib/publicaciones'
 import Layout from '@/layouts/Layout.astro'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
 import { Calendar, ChevronRight, Play } from 'lucide-react'
 import AimeEvents from '@/components/sections/AimeEvents.astro'
 
+const eventos = await leerEventos()
 const eventsVideos = [
   {
     title: 'Introducción a la Minería Sostenible',
@@ -69,6 +72,8 @@ const eventsVideos = [
         </p>
       </div>
 
+      <section class="mb-16"><h2 class="mb-8 text-center text-3xl font-bold">Próximos eventos</h2><Agenda eventos={eventos.filter(e => !e.historico)} vista="agenda" client:load /></section>
+
       {/* Eventos destacados - Videos */}
       <section class="mb-16">
         <h2 class="mb-12 flex items-center justify-center text-3xl font-bold">
@@ -108,6 +113,7 @@ const eventsVideos = [
           Historial de Eventos
         </h2>
 
+        <div class="mb-8 space-y-6"><Agenda eventos={eventos.filter(e => e.historico && !e.memoria)} vista="historial" client:load /></div>
         <AimeEvents />
       </section>
 

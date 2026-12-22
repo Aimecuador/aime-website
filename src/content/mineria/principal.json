@@ -1,0 +1,42 @@
+{
+  "id": "mineria",
+  "contenido": {
+    "intro": "Minería para Todos es un programa de divulgación técnica y científica creado por la Asociación de Ingenieros de Minas del Ecuador (AIME), con el respaldo de la Escuela Superior Politécnica del Litoral (ESPOL).",
+    "objetivo": "Su objetivo principal es acercar el conocimiento del sector minero a toda la ciudadanía, generando espacios de diálogo con expertos nacionales e internacionales para compartir experiencias, buenas prácticas y avances tecnológicos que contribuyen a una minería responsable y sostenible en el país.",
+    "participacion": "A lo largo de sus temporadas, el programa ha contado con la participación de representantes de la academia, empresas privadas, instituciones públicas, gremios y comunidades, fomentando el entendimiento de la minería como una actividad estratégica para el desarrollo del Ecuador.",
+    "episodiosTexto": "Más de 20 episodios con expertos del sector minero",
+    "entrevistas": "Entrevistas con profesionales nacionales e internacionales",
+    "organizacion": "Contenido organizado por temporadas para facilitar su visualización",
+    "canalTexto": "Todos los episodios están disponibles en nuestro canal oficial. Suscríbete para no perderte ningún contenido nuevo.",
+    "titulo": "¿Qué es Minería para Todos?",
+    "tituloTemporadas": "Temporadas",
+    "tituloEpisodios": "Episodios",
+    "tituloPlaylist": "Playlist completa en YouTube",
+    "tituloCanal": "Canal oficial de YouTube",
+    "tituloAcceso": "¿Dónde verlo?",
+    "logo": "/images/mineria-para-todos/logo.jpeg",
+    "portada": "/images/mineria-para-todos/MPT-Hero.jpg",
+    "miniatura": "/images/mineria-para-todos/video-preview.jpg",
+    "temporadas": [
+      {
+        "id": "1",
+        "titulo": "Primera Temporada",
+        "fecha": "23 de septiembre de 2021",
+        "descripcion": "Marcó el lanzamiento del programa con entrevistas y paneles sobre la situación de la minería en el país, sus desafíos y oportunidades."
+      },
+      {
+        "id": "2",
+        "titulo": "Segunda Temporada",
+        "fecha": "8 de febrero de 2022",
+        "descripcion": "Se transmitió todos los martes a las 19h00 a través de Facebook Live, consolidando el programa como un referente de educación minera digital."
+      },
+      {
+        "id": "3",
+        "titulo": "Tercera Temporada",
+        "fecha": "Octubre de 2023",
+        "descripcion": "Con una frecuencia quincenal, mantuvo el enfoque técnico y educativo, e integró nuevas temáticas como transición energética, innovación y responsabilidad social."
+      }
+    ],
+    "episodios": []
+  }
+}

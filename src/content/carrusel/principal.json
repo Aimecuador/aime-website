@@ -1,0 +1,49 @@
+{
+  "id": 1,
+  "diapositivas": [
+    {
+      "id": "aime",
+      "nombre": "Presentación institucional",
+      "tipo": "institucional",
+      "ruta": "",
+      "visible": true,
+      "ajuste": "cover",
+      "foco": "center",
+      "segundos": 9,
+      "archivado": false
+    },
+    {
+      "id": "afiliacion",
+      "nombre": "Únete a AIME",
+      "tipo": "afiliacion",
+      "ruta": "",
+      "visible": true,
+      "ajuste": "cover",
+      "foco": "center",
+      "segundos": 9,
+      "archivado": false
+    },
+    {
+      "id": "video-1",
+      "nombre": "Video original de la XI Cumbre",
+      "tipo": "video",
+      "ruta": "/videos/hero-banner.mp4",
+      "visible": false,
+      "ajuste": "cover",
+      "foco": "center",
+      "segundos": 9,
+      "archivado": false
+    },
+    {
+      "id": "video-2",
+      "nombre": "Video de portada de la XI Cumbre",
+      "tipo": "video",
+      "ruta": "/videos/hero-banner-2.mp4",
+      "visible": false,
+      "ajuste": "cover",
+      "foco": "center",
+      "segundos": 9,
+      "archivado": false
+    }
+  ]
+}

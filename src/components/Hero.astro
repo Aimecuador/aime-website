@@ -1,5 +1,7 @@
 ---
 import Carrousel from '@/components/Carrousel'
+import { leerCarrusel } from '@/lib/publicaciones'
+const diapositivas = await leerCarrusel()
 ---
 
-<Carrousel client:load />
+<Carrousel diapositivas={diapositivas} client:load />

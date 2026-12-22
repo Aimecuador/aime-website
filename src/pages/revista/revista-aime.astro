@@ -7,13 +7,15 @@ import {
 } from 'lucide-react'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
 
+import { leerSeccion } from '@/lib/publicaciones'
+const documentos = await leerSeccion('documentos')
+
 // Datos estructurados para Schema.org
 const schemaRevistaAime = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: 'Revista AIME',
-  description:
-    'Revista digital con artículos técnicos, entrevistas a profesionales y las últimas innovaciones en el sector minero ecuatoriano',
+  description: documentos.resumenRevista,
   publisher: {
     '@type': 'Organization',
     name: 'Asociación de Ingenieros de Minas del Ecuador (AIME)',
@@ -24,7 +26,7 @@ const schemaRevistaAime = {
   },
   url: 'https://aimecuador.org/revista/revista-aime',
   mainEntityOfPage: 'https://aimecuador.org/revista/revista-aime',
-  contentUrl: 'https://aimecuador.org/documentos/revista.pdf',
+  contentUrl: new URL(documentos.revista, 'https://aimecuador.org').href,
   datePublished: '2025-05-01',
   author: {
     '@type': 'Organization',
@@ -41,12 +43,12 @@ const schemaRevistaAime = {
 <Layout
   title="Revista AIME | Publicación Oficial de la Asociación de Ingenieros de Minas del Ecuador"
   description="Revista digital de la AIME con artículos técnicos, entrevistas a profesionales destacados y las últimas innovaciones en el sector minero ecuatoriano."
-  image="/images/revista/revista-preview.jpg"
+  image={documentos.portadaRevista}
   canonical="https://aimecuador.org/revista/revista-aime"
 >
   <script
     type="application/ld+json"
-    set:html={JSON.stringify(schemaRevistaAime)}
+    set:html={JSON.stringify(schemaRevistaAime).replace(/</g, '\\u003c')}
   />
 
   <main class="py-12">
@@ -77,11 +79,8 @@ const schemaRevistaAime = {
       </nav>
 
       <h1 class="mb-4 text-4xl font-bold">Revista AIME</h1>
-      <p class="mb-8 max-w-3xl text-lg text-gray-800/90">
-        Nuestra revista digital con artículos técnicos, entrevistas a
-        profesionales destacados y las últimas innovaciones en el sector minero
-        ecuatoriano.
-      </p>
+      <p class="mb-2 font-semibold">{documentos.edicionRevista}</p>
+      <p class="mb-8 max-w-3xl text-lg text-gray-800/90">{documentos.resumenRevista}</p>
 
       <div class="mb-10 grid gap-8 md:grid-cols-3">
         <div class="md:col-span-2">
@@ -90,7 +89,7 @@ const schemaRevistaAime = {
           >
             <div class="relative h-[500px] w-full md:h-[700px]">
               <iframe
-                src="/documentos/revista.pdf#toolbar=0"
+                src={documentos.revista + '#toolbar=0'}
                 class="absolute inset-0 h-full w-full border-0"
                 title="Revista AIME"
                 loading="eager"></iframe>
@@ -103,7 +102,7 @@ const schemaRevistaAime = {
                       Tu navegador no puede mostrar el PDF incrustado.
                     </p>
                     <a
-                      href="/documentos/revista.pdf"
+                      href={documentos.revista}
                       class="text-primary hover:underline"
                       target="_blank"
                     >
@@ -121,7 +120,7 @@ const schemaRevistaAime = {
             <h2 class="mb-4 text-xl font-bold">Opciones de visualización</h2>
             <div class="space-y-4">
               <ButtonLink
-                href="/documentos/revista.pdf"
+                href={documentos.revista}
                 target="_blank"
                 variant="default"
                 class="w-full justify-center"
@@ -129,7 +128,7 @@ const schemaRevistaAime = {
                 <ExternalLink className="mr-2 h-4 w-4" /> Ver en pantalla completa
               </ButtonLink>
               <ButtonLink
-                href="/documentos/revista.pdf"
+                href={documentos.revista}
                 download="Revista-AIME.pdf"
                 variant="outline"
                 class="w-full justify-center"

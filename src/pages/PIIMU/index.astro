@@ -147,6 +147,8 @@ const beneficiarios = [
     icon: Building,
   },
 ]
+import { leerSeccion } from '@/lib/publicaciones'
+const documentos = await leerSeccion('documentos')
 ---
 
 <Layout
@@ -439,7 +441,7 @@ const beneficiarios = [
           >
             <div class="relative h-[500px] w-full md:h-[700px]">
               <iframe
-                src={`https://docs.google.com/viewer?url=${encodeURIComponent('https://aimecuador.org/documentos/Boletin No.001 AIME 2025.pdf')}&embedded=true`}
+                src={documentos.boletinPiimu + '#toolbar=0'}
                 class="absolute inset-0 h-full w-full border-0"
                 title="Boletín No.001 PIIMU 2025"
                 loading="eager"></iframe>
@@ -452,7 +454,7 @@ const beneficiarios = [
                       Tu navegador no puede mostrar el PDF incrustado.
                     </p>
                     <a
-                      href="/documentos/Boletin No.001 AIME 2025.pdf"
+                      href={documentos.boletinPiimu}
                       class="text-primary hover:underline"
                       target="_blank"
                     >
@@ -470,7 +472,7 @@ const beneficiarios = [
             <h2 class="mb-4 text-xl font-bold">Opciones de visualización</h2>
             <div class="space-y-4">
               <ButtonLink
-                href="/documentos/Boletin No.001 AIME 2025.pdf"
+                href={documentos.boletinPiimu}
                 target="_blank"
                 variant="default"
                 class="w-full justify-center"
@@ -478,7 +480,7 @@ const beneficiarios = [
                 <ExternalLink className="mr-2 h-4 w-4" /> Ver en pantalla completa
               </ButtonLink>
               <ButtonLink
-                href="/documentos/Boletin No.001 AIME 2025.pdf"
+                href={documentos.boletinPiimu}
                 download="Boletin-No.001-PIIMU-2025.pdf"
                 variant="outline"
                 class="w-full justify-center"

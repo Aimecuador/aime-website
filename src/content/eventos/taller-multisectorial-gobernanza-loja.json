@@ -1,0 +1,28 @@
+{
+  "id": "taller-multisectorial-gobernanza-loja",
+  "titulo": "III Taller Multisectorial sobre Gobernanza en el Sector Minero – Loja 2024",
+  "lugar": "Universidad Nacional de Loja",
+  "descripcion": "La AIME continúa promoviendo espacios de construcción colectiva para el fortalecimiento de la gobernanza minera en Ecuador. El III Taller Multisectorial, realizado en la ciudad de Loja, congregó a representantes de diversos sectores como estudiantes y docentes universitarios, empresarios del sector minero, autoridades ministeriales, líderes comunitarios y sociedad civil. Este evento es parte de una iniciativa que comenzó con encuentros previos en la Universidad UTE y la Universidad Central del Ecuador, con el fin de construir una hoja de ruta para una minería alineada con los Objetivos de Desarrollo Sostenible (ODS) y la Agenda 2030.",
+  "imagen": "/images/eventos/iii-taller-multisectorial-sobre-gobernanza-en-el-sector-minero.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "21 Noviembre, 2024",
+    "orden": 4,
+    "imagenTarjeta": "/images/eventos/cards/iii-taller-multisectorial-sobre-gobernanza-en-el-sector-minero.webp",
+    "participantes": [
+      "Estudiantes y docentes universitarios",
+      "Empresarios del sector minero",
+      "Autoridades ministeriales",
+      "Líderes comunitarios y sociedad civil"
+    ],
+    "objetivo": "Fortalecer la participación ciudadana y técnica en la formulación de políticas públicas mineras más inclusivas, sostenibles y alineadas al desarrollo territorial.",
+    "pilares": [
+      "Desarrollo económico justo y competitivo",
+      "Sostenibilidad ambiental y uso responsable de los recursos",
+      "Bienestar y participación activa de las comunidades"
+    ],
+    "mensaje": "La gobernanza minera debe construirse desde el diálogo, la inclusión y la visión compartida de un Ecuador más justo y sostenible."
+  }
+}

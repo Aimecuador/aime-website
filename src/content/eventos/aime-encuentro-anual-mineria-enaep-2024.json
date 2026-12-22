@@ -1,0 +1,23 @@
+{
+  "id": "aime-encuentro-anual-mineria-enaep-2024",
+  "titulo": "AIME presente en el XIX Encuentro Anual de Minería – ENAEP 2024",
+  "lugar": "Quito, Ecuador",
+  "descripcion": "La AIME, representada por su presidente Ing. Flavio Granizo, participó activamente en el XIX Encuentro Anual de Minería (ENAEP 2024), uno de los foros más relevantes del sector minero en Ecuador. Este espacio reunió a líderes nacionales e internacionales para analizar los principales desafíos y oportunidades de la minería en el país.",
+  "imagen": "/images/eventos/xix-encuentro-anual-de-mineria-enaep-2024.webp",
+  "aprobado": true,
+  "destacado": false,
+  "archivado": false,
+  "memoria": {
+    "fecha": "26 Noviembre, 2024",
+    "orden": 5,
+    "imagenTarjeta": "/images/eventos/cards/xix-encuentro-anual-de-mineria-enaep-2024.webp",
+    "temas": [
+      "Sostenibilidad y buenas prácticas ambientales",
+      "Inclusión y liderazgo de las mujeres en minería",
+      "Transición energética y el rol del sector minero",
+      "Lucha contra la minería ilegal y desafíos regulatorios"
+    ],
+    "compromiso": "AIME reafirmó su compromiso con la minería responsable, el impulso a la transparencia, el fortalecimiento técnico del sector y la construcción de una industria más inclusiva, sostenible y orientada al desarrollo nacional.",
+    "frase": "La minería del futuro se construye con sostenibilidad, inclusión y compromiso colectivo."
+  }
+}

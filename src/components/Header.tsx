@@ -20,7 +20,7 @@ const menuItems = [
   { name: 'Contacto', href: '/contacto' },
 ]
 
-export default function Header() {
+export default function Header({ whatsapp }: { whatsapp?: string | null }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
 
@@ -131,7 +131,7 @@ export default function Header() {
 
             <Button className="hidden xl:inline-block" asChild>
               <a
-                href="https://wa.me/593968204060?text=Hola%2C%20me%20interesa%20obtener%20informaci%C3%B3n%20sobre%20c%C3%B3mo%20unirme%20a%20AIME.%20%C2%BFPodr%C3%ADan%20brindarme%20detalles%20%3F%20Gracias."
+                hidden={!whatsapp} href={whatsapp ? 'https://wa.me/' + whatsapp + '?text=Hola%2C%20me%20interesa%20obtener%20informaci%C3%B3n%20sobre%20c%C3%B3mo%20unirme%20a%20AIME.%20%C2%BFPodr%C3%ADan%20brindarme%20detalles%20%3F%20Gracias.' : undefined}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -224,7 +224,7 @@ export default function Header() {
               <div className="border-t border-gray-200 pb-3 pt-4">
                 <Button className="xl:hidden" asChild>
                   <a
-                    href="https://wa.me/593968204060?text=Hola%2C%20me%20interesa%20obtener%20informaci%C3%B3n%20sobre%20c%C3%B3mo%20unirme%20a%20AIME.%20%C2%BFPodr%C3%ADan%20brindarme%20detalles%20%3F%20Gracias."
+                    hidden={!whatsapp} href={whatsapp ? 'https://wa.me/' + whatsapp + '?text=Hola%2C%20me%20interesa%20obtener%20informaci%C3%B3n%20sobre%20c%C3%B3mo%20unirme%20a%20AIME.%20%C2%BFPodr%C3%ADan%20brindarme%20detalles%20%3F%20Gracias.' : undefined}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

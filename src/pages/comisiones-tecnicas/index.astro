@@ -1,6 +1,8 @@
 ---
 import { AccordionComisiones } from '@/components/sections/AccordionComisiones'
 import Layout from '@/layouts/Layout.astro'
+import { leerSeccion } from '@/lib/publicaciones'
+const comisiones = await leerSeccion('comisiones')
 ---
 
 <Layout
@@ -26,6 +28,6 @@ import Layout from '@/layouts/Layout.astro'
       </p>
     </div>
 
-    <AccordionComisiones client:visible />
+    <AccordionComisiones comisiones={comisiones.comisiones} />
   </main>
 </Layout>

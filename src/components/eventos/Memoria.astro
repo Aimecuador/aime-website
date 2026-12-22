@@ -1,0 +1,137 @@
+---
+import { Image } from 'astro:assets'
+import { Calendar, MapPin, Users, Award, Check } from 'lucide-react'
+import type { Evento } from '@/lib/agenda'
+interface Props { evento: Evento }
+const { evento } = Astro.props
+const memoria = evento.memoria!
+---
+<article class="mx-auto max-w-4xl">
+      <header class="mb-8">
+        <h1 class="mb-4 text-3xl font-bold md:text-4xl">{evento.titulo}</h1>
+
+        <div class="mb-6 flex flex-wrap gap-4">
+          <div class="flex items-center rounded-full bg-muted px-3 py-1">
+            <Calendar className="mr-2 h-4 w-4 text-primary" />
+            <span>{memoria.fecha}</span>
+          </div>
+          <div class="flex items-center rounded-full bg-muted px-3 py-1">
+            <MapPin className="mr-2 h-4 w-4 text-primary" />
+            <span>{evento.lugar}</span>
+          </div>
+        </div>
+      </header>
+
+      <Image
+        src={evento.imagen!}
+        alt={evento.titulo}
+        width={1090}
+        height={600}
+        class="rounded-md object-cover"
+      />
+
+      <div class="prose my-8 max-w-none">
+        <h2 class="mb-4 text-2xl font-bold">Descripción</h2>
+        <p class="text-lg">{evento.descripcion}</p>
+      </div>
+
+      <div class="mb-12 space-y-8">
+        {
+          memoria.objetivo && (
+            <div class="rounded-lg bg-muted p-6">
+              <h3 class="mb-3 flex items-center text-xl font-bold">
+                <Award className="h-5 w-5 mr-2 text-primary" />
+                Objetivo
+              </h3>
+              <p>{memoria.objetivo}</p>
+            </div>
+          )
+        }
+
+        {
+          (memoria.destacados ||
+            memoria.tematicas ||
+            memoria.temas ||
+            memoria.ejes ||
+            memoria.pilares) && (
+            <div>
+              <h3 class="mb-3 text-xl font-bold">
+                {memoria.destacados
+                  ? 'Aspectos Destacados'
+                  : memoria.tematicas
+                    ? 'Temáticas Relevantes'
+                    : memoria.temas
+                      ? 'Temas Clave'
+                      : memoria.ejes
+                        ? 'Ejes del Estándar'
+                        : 'Pilares Fundamentales'}
+              </h3>
+              <ul class="space-y-2">
+                {(
+                  memoria.destacados ||
+                  memoria.tematicas ||
+                  memoria.temas ||
+                  memoria.ejes ||
+                  memoria.pilares ||
+                  []
+                ).map((item) => (
+                  <li class="flex items-start">
+                    <Check className="h-5 w-5 mr-2 text-primary flex-shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          memoria.resultados && (
+            <div>
+              <h3 class="mb-3 text-xl font-bold">Resultados</h3>
+              <ul class="space-y-2">
+                {memoria.resultados.map((resultado) => (
+                  <li class="flex items-start">
+                    <Check className="h-5 w-5 mr-2 text-primary flex-shrink-0 mt-0.5" />
+                    <span>{resultado}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          memoria.equipo && (
+            <div>
+              <h3 class="mb-3 text-xl font-bold">Equipo de Trabajo</h3>
+              <ul class="space-y-2">
+                {memoria.equipo.map((miembro) => (
+                  <li class="flex items-start">
+                    <Users className="h-5 w-5 mr-2 text-primary flex-shrink-0 mt-0.5" />
+                    <span>{miembro}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+
+        {
+          memoria.impacto && (
+            <div class="rounded-lg bg-primary/10 p-6">
+              <h3 class="mb-3 text-xl font-bold">Impacto</h3>
+              <p>{memoria.impacto}</p>
+            </div>
+          )
+        }
+
+        {
+          memoria.frase && (
+            <div class="border-l-4 border-primary py-2 pl-4 italic">
+              <p class="text-lg">"{memoria.frase}"</p>
+            </div>
+          )
+        }
+      </div>
+    </article>

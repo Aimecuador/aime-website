@@ -1,3 +1,4 @@
+import { Youtube } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import FacebookIcon from './icons/facebook'
 import InstagramIcon from './icons/instagram'
@@ -5,70 +6,73 @@ import LinkedInIcon from './icons/linkedin'
 import TikTokIcon from './icons/tiktok'
 import TwitterXIcon from './icons/twitter-x'
 
-export const socialLinks = [
+const redes = [
   {
-    name: 'Facebook',
-    href: 'https://www.facebook.com/AimeEcuador',
+    nombre: 'Facebook',
+    clave: 'facebook',
     Icon: FacebookIcon,
+    fondo: 'bg-blue-600',
   },
   {
-    name: 'Instagram',
-    href: 'https://www.instagram.com/aime_ecuador/',
+    nombre: 'Instagram',
+    clave: 'instagram',
     Icon: InstagramIcon,
+    fondo: 'bg-pink-500',
   },
   {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/asociaci%C3%B3n-de-ingenieros-de-minas-del-ecuador',
+    nombre: 'LinkedIn',
+    clave: 'linkedin',
     Icon: LinkedInIcon,
+    fondo: 'bg-sky-700',
   },
+  { nombre: 'TikTok', clave: 'tiktok', Icon: TikTokIcon, fondo: 'bg-black' },
   {
-    name: 'TikTok',
-    href: 'https://www.tiktok.com/@aime_ecuador',
-    Icon: TikTokIcon,
-  },
-  {
-    name: 'Twitter',
-    href: 'https://twitter.com/aime_ecuador',
+    nombre: 'X / Twitter',
+    clave: 'twitter',
     Icon: TwitterXIcon,
+    fondo: 'bg-black',
   },
+  { nombre: 'YouTube', clave: 'youtube', Icon: Youtube, fondo: 'bg-red-600' },
 ]
-
 interface SocialIconsProps {
+  contacto: Record<string, unknown>
   className?: string
   iconClassName?: string
   iconColor?: string
+  lateral?: boolean
 }
 
 export default function SocialIcons({
+  contacto,
   className = '',
   iconClassName = 'h-5 w-5',
   iconColor = 'text-white',
+  lateral = false,
 }: SocialIconsProps) {
   return (
-    <div className={cn('flex space-x-2 lg:space-x-4', className)}>
-      {socialLinks.map((social, index) => (
+    <div
+      className={cn(
+        lateral
+          ? 'fixed left-0 top-1/2 z-50 hidden -translate-y-1/2 flex-col md:flex'
+          : 'flex flex-wrap gap-2 lg:gap-4',
+        className,
+      )}
+    >
+      {redes.filter(({ clave }) => contacto[clave]).map(({ nombre, clave, Icon, fondo }) => (
         <a
-          key={social.name}
-          href={social.href}
+          key={clave}
+          href={String(contacto[clave])}
           target="_blank"
           rel="noopener noreferrer"
-          className={`animate-fade-up transition-all duration-500 ${iconColor}`}
-          style={{
-            animationDelay:
-              index === 0
-                ? '300ms'
-                : index === 1
-                  ? '400ms'
-                  : index === 2
-                    ? '500ms'
-                    : index === 3
-                      ? '600ms'
-                      : '700ms',
-            animationDuration: '300ms',
-          }}
-          aria-label={social.name}
+          className={
+            lateral
+              ? 'flex size-10 items-center justify-center text-white hover:brightness-150 ' +
+                fondo
+              : 'transition-colors ' + iconColor
+          }
+          aria-label={nombre}
         >
-          <social.Icon className={iconClassName} />
+          <Icon className={iconClassName} />
         </a>
       ))}
     </div>

@@ -1,0 +1,11 @@
+[data-marco-portada] {
+  container-type: inline-size;
+}
+@container (max-width: 640px) {
+  .portada-titulo {
+    font-size: clamp(1.4rem, 9cqw, 2.25rem);
+  }
+  .portada-texto {
+    font-size: clamp(0.875rem, 4cqw, 1.125rem);
+  }
+}
