@@ -47,7 +47,7 @@
       "id": "video-1"
     },
     {
-      "archivado": false,
+      "archivado": true,
       "nombre": "Video de portada de la XI Cumbre",
       "ruta": "/videos/hero-banner-2.mp4",
       "visible": false,
