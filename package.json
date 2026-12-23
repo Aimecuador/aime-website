@@ -15,16 +15,15 @@
     "cms": "node scripts/decap-local.mjs"
   },
   "dependencies": {
-    "@astrojs/react": "^4.2.7",
+    "@astrojs/react": "7.1.11",
     "@astrojs/sitemap": "^3.3.1",
-    "@astrojs/tailwind": "^5.1.0",
     "@emailjs/browser": "^4.4.1",
     "@fontsource-variable/open-sans": "^5.2.5",
     "@fontsource/barlow": "^5.2.8",
     "@radix-ui/react-accordion": "^1.2.4",
     "@radix-ui/react-slot": "^1.0.2",
     "animate.css": "^4.1.1",
-    "astro": "^5.2.5",
+    "astro": "7.5.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.0",
     "flag-icons": "^7.5.0",
@@ -40,9 +39,20 @@
   "devDependencies": {
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
-    "decap-server": "3.12.0",
+    "autoprefixer": "^10.4.26",
+    "decap-server": "3.12.1",
+    "postcss": "8.5.35",
     "prettier": "3.5.3",
     "prettier-plugin-astro": "0.14.1",
     "prettier-plugin-tailwindcss": "0.6.12"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "svgo": {
+      "css-select": "7.0.0"
+    }
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

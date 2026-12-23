@@ -26,9 +26,18 @@ for (const archivo of archivos) {
     .split(sep)
     .join('/')
   assert.ok(
-    !/\.(ini|pem|key|env)(\.|$)/i.test(ruta),
+    !/\.(ini|pem|key|env|p12|pfx|bak|sql)(\.|$)/i.test(ruta),
     'Hay un archivo privado en dist',
   )
+  if (/\.(?:php\d*|phtml|phar|cgi|pl|py|shtml)(\.|$)/i.test(ruta)) {
+    assert.equal(ruta, 'auth/callback.php', 'Script de servidor no autorizado')
+  }
+  if (/(^|\/)\.htaccess$/i.test(ruta)) {
+    assert.ok(
+      ['.htaccess', 'admin/.htaccess', 'auth/.htaccess', 'uploads/.htaccess'].includes(ruta),
+      'Regla de servidor inesperada',
+    )
+  }
   if (ruta.endsWith('.html')) html.push(leer(ruta))
   if (
     ruta.startsWith('uploads/') &&
@@ -76,6 +85,8 @@ assert.ok(
 )
 guardar('auth/callback.php', callback)
 assert.ok(leer('admin/index.html').includes('/admin/config.yml'))
+assert.ok(leer('admin/.htaccess').includes("frame-ancestors 'none'"))
+assert.ok(callback.includes('const EDITOR_ID = 206944456;'))
 assert.ok(leer('index.html').includes('AIME'))
 
 if (oficial) {

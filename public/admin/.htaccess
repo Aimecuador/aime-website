@@ -1,3 +1,17 @@
+Options -Indexes
+
+# Mantener el flujo de acceso por ventana de GitHub y la vista previa de Decap.
+<IfModule mod_headers.c>
+  Header unset X-Frame-Options
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  <FilesMatch "^(index\.html|config\.yml)$">
+    Header always set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
 # El navegador de Decap lee la configuración de esta carpeta.
 <Files "config.yml">
   Order Allow,Deny

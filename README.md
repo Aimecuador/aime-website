@@ -2,6 +2,8 @@
 
 ## Edición local
 
+Usa npm con Node.js 22.24.0, la versión comprobada en las compilaciones. La actualización de Astro requiere como mínimo Node.js 22.23.4. Después de actualizar desde Astro 5, ejecuta `npm ci` para instalar las versiones de `package-lock.json`. Los dos despliegues utilizan este mismo archivo.
+
 En Windows, abre **Iniciar-AIME.cmd** y espera a que Astro muestre la dirección local. Abre [el panel](http://127.0.0.1:4322/admin/) para editar y [la portada](http://127.0.0.1:4322/) para revisar el resultado. Mantén la ventana abierta mientras trabajas.
 
 Para iniciar manualmente, ejecuta `npm ci` y `npm run dev` desde la raíz del repositorio, y `npm run cms` en otra terminal. El editor usa el puerto 8082 para guardar en esta copia. La demostración de PROPUESTA-DECAP usa otros puertos.
