@@ -1,5 +1,5 @@
 import type { Diapositiva } from '@/lib/carrusel'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Volume2, VolumeX } from 'lucide-react'
 import './portada-diapositiva.css'
 
@@ -116,25 +116,22 @@ function SlideJoin() {
   )
 }
 
-export default function PortadaDiapositiva({
-  slide,
-  previa = false,
-  alTerminar,
-  alFallar,
-}: {
+type Propiedades = {
   slide: Diapositiva
   previa?: boolean
   alTerminar?: () => void
   alFallar?: () => void
-}) {
-  const reproductor = useRef<HTMLVideoElement>(null)
-  const [silenciado, setSilenciado] = useState(true)
+  pausado?: boolean
+  silenciado?: boolean
+  alCambiarSilencio?: (silencio: boolean) => void
+  alCambiarPausa?: (pausa: boolean) => void
+  repetir?: boolean
+}
 
-  if (slide.tipo === 'institucional') return <SlideImage />
-  if (slide.tipo === 'afiliacion') return <SlideJoin />
-  const src = slide.ruta || undefined
-  const saludo = src === '/videos/navidad-aime-2026.mp4'
-  const style = {
+const clase = 'absolute inset-0 h-full w-full bg-black'
+
+function encuadre(slide: Diapositiva) {
+  return {
     objectFit: slide.ajuste === 'contain' ? 'contain' : 'cover',
     objectPosition: ['center', 'left', 'right', 'top', 'bottom'].includes(
       slide.foco,
@@ -142,57 +139,162 @@ export default function PortadaDiapositiva({
       ? slide.foco
       : 'center',
   } as const
-  const clase = 'absolute inset-0 h-full w-full bg-black'
-  return slide.tipo === 'video' ? (
+}
+
+export default function PortadaDiapositiva(props: Propiedades) {
+  const { slide, alFallar } = props
+  if (slide.tipo === 'institucional') return <SlideImage />
+  if (slide.tipo === 'afiliacion') return <SlideJoin />
+  if (slide.tipo === 'video')
+    return <VideoPortada key={slide.ruta} {...props} />
+  return (
+    <img
+      className={clase}
+      style={encuadre(slide)}
+      src={slide.ruta || undefined}
+      alt={slide.nombre}
+      onError={alFallar}
+    />
+  )
+}
+
+function VideoPortada({
+  slide,
+  previa = false,
+  pausado = false,
+  silenciado = false,
+  repetir = false,
+  alTerminar,
+  alFallar,
+  alCambiarSilencio,
+  alCambiarPausa,
+}: Propiedades) {
+  const reproductor = useRef<HTMLVideoElement>(null)
+  const tiempo = useRef(0)
+  const saludo = slide.ruta === '/videos/navidad-aime-2026.mp4'
+  const [formato, setFormato] = useState<string | null>(saludo ? null : '')
+  const [bloqueado, setBloqueado] = useState(false)
+  const sinSonido = silenciado || bloqueado
+
+  // Medir el marco real, también en la vista previa de Decap. Cargar solo una versión.
+  useEffect(() => {
+    const video = reproductor.current
+    if (!saludo || !video) return
+    let anterior: string | undefined
+    const ajustar = () => {
+      if (!video.clientHeight || !video.clientWidth) return
+      const proporcion = video.clientWidth / video.clientHeight
+      const nuevo =
+        proporcion < 0.76 ? '-vertical' : proporcion < 1.38 ? '-cuadrado' : ''
+      if (nuevo === anterior) return
+      anterior = nuevo
+      if (video.readyState >= 1) tiempo.current = video.currentTime
+      setFormato(nuevo)
+    }
+    ajustar()
+    const observador = new ResizeObserver(ajustar)
+    observador.observe(video)
+    return () => observador.disconnect()
+  }, [saludo])
+
+  const src = !saludo
+    ? slide.ruta || undefined
+    : formato === null
+      ? undefined
+      : `/videos/navidad-aime-2026${formato}.mp4?v=encuadre2`
+
+  useEffect(() => {
+    const video = reproductor.current
+    if (!video || !src || previa || pausado) return
+    let activo = true
+    const iniciar = async () => {
+      try {
+        await video.play()
+      } catch (error) {
+        if (!activo || video.error) return
+        // Algunos navegadores solo permiten iniciar en silencio sin un gesto previo.
+        if (
+          error instanceof DOMException &&
+          error.name === 'NotAllowedError' &&
+          !video.muted
+        ) {
+          video.muted = true
+          setBloqueado(true)
+          try {
+            await video.play()
+            return
+          } catch {
+            if (!activo || video.error) return
+          }
+        }
+        alCambiarPausa?.(true)
+      }
+    }
+    void iniciar()
+    return () => {
+      activo = false
+      video.pause()
+    }
+  }, [src, pausado, previa, alCambiarPausa])
+
+  function cambiarSonido() {
+    const video = reproductor.current
+    if (!video) return
+    const silenciar = !video.muted
+    video.muted = silenciar
+    setBloqueado(false)
+    alCambiarSilencio?.(silenciar)
+    if (!silenciar && !pausado && video.paused) {
+      void video.play().catch(() => alCambiarPausa?.(true))
+    }
+  }
+
+  return (
     <>
       <video
         ref={reproductor}
-        className={saludo ? clase + ' portada-saludo' : clase}
-        src={saludo ? src + '?v=campanillas' : src}
-        style={style}
+        className={clase}
+        src={src}
+        style={encuadre(slide)}
         aria-label={slide.nombre}
-        poster={saludo ? '/images/portada-navidad-2026.jpg' : undefined}
+        poster={
+          saludo && formato !== null
+            ? `/images/portada-navidad-2026${formato}.jpg?v=encuadre2`
+            : undefined
+        }
         aria-description={
           saludo
             ? 'Música instrumental. Esta Navidad pensamos en quienes pasan las fiestas lejos de casa. Gracias a cada socio y a su familia por otro año juntos. Que la luz de estas fiestas los acompañe en cada turno. ¡Feliz Navidad y un próspero Año Nuevo! 2027. Asociación de Ingenieros de Minas del Ecuador.'
             : undefined
         }
-        muted={silenciado}
-        onVolumeChange={(event) => setSilenciado(event.currentTarget.muted)}
+        muted={previa || sinSonido}
         playsInline
-        controls
-        autoPlay={!previa}
+        controls={previa}
+        loop={repetir && !previa}
         preload={previa ? 'metadata' : 'auto'}
+        onLoadedMetadata={(event) => {
+          if (tiempo.current > 0) {
+            event.currentTarget.currentTime = tiempo.current
+            tiempo.current = 0
+          }
+        }}
         onEnded={alTerminar}
         onError={alFallar}
       />
-      {saludo && !previa && (
+      {!previa && (
         <button
           type="button"
           className="absolute left-3 top-4 z-30 inline-flex items-center gap-1.5 rounded-md bg-black/70 px-2 py-2 text-sm text-white hover:bg-black/85 sm:left-auto sm:right-48 sm:px-3"
-          onClick={() => {
-            const video = reproductor.current
-            if (!video) return
-            video.muted = !video.muted
-            if (!video.muted && video.paused) void video.play().catch(() => {})
-          }}
+          onClick={cambiarSonido}
         >
-          {silenciado ? (
+          {sinSonido ? (
             <VolumeX size={17} aria-hidden />
           ) : (
             <Volume2 size={17} aria-hidden />
           )}
-          {silenciado ? 'Activar sonido' : 'Silenciar'}
+          {sinSonido ? 'Activar sonido' : 'Silenciar'}
         </button>
       )}
     </>
-  ) : (
-    <img
-      className={clase}
-      style={style}
-      src={src}
-      alt={slide.nombre}
-      onError={alFallar}
-    />
   )
 }
