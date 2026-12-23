@@ -61,7 +61,7 @@ const documentos = await leerSeccion('documentos')
 >
   <script
     type="application/ld+json"
-    set:html={JSON.stringify(schemaPublicacionesAime)}
+    set:html={JSON.stringify(schemaPublicacionesAime).replace(/</g, '\\u003c')}
   />
 
   <main class="py-12">

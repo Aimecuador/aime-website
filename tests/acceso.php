@@ -36,7 +36,7 @@ $env = $argv[1] ?? 'produccion';
 $host = $env === 'produccion' ? 'www.aimecuador.org' : 'pruebas.aimecuador.org';
 $scenario = $argv[2] ?? null;
 if (!$scenario) {
-    foreach (['correcto', 'otra-cuenta', 'solo-lectura', 'estado-invalido'] as $case) {
+    foreach (['correcto', 'otra-cuenta', 'solo-lectura', 'estado-invalido', 'caducado', 'sin-codigo', 'denegado'] as $case) {
         $command = escapeshellarg(PHP_BINARY) . ' -n ' . escapeshellarg(__FILE__) . ' ' .
             escapeshellarg($env) . ' ' . escapeshellarg($case);
         $output = shell_exec($command) ?? '';
@@ -71,10 +71,12 @@ register_shutdown_function(static function () use ($ini, $session, $script, $tmp
     rmdir($tmp . '/web');
     rmdir($tmp);
 });
-$_SESSION['oauth'] = ['state' => 'ejemplo', 'verifier' => str_repeat('b', 64), 'expires' => time() + 60];
+$_SESSION['oauth'] = ['state' => 'ejemplo', 'verifier' => str_repeat('b', 64), 'expires' => time() + ($scenario === 'caducado' ? -1 : 60)];
 session_write_close();
 $_SERVER['HTTP_HOST'] = $host;
 $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['HTTPS'] = 'on';
 $_GET = ['state' => $scenario === 'estado-invalido' ? 'incorrecto' : 'ejemplo', 'code' => 'ejemplo'];
+if ($scenario === 'sin-codigo') unset($_GET['code']);
+if ($scenario === 'denegado') $_GET['error'] = 'access_denied';
 require $script;

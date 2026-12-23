@@ -1,4 +1,5 @@
-import { defineCollection, type z } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import type { z } from 'astro/zod'
 import { glob } from 'astro/loaders'
 import { eventos, blog, carrusel } from './lib/esquemas-editoriales'
 import { secciones } from './esquemas-secciones'
