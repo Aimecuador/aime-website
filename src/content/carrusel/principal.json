@@ -3,17 +3,6 @@
   "diapositivas": [
     {
       "archivado": false,
-      "nombre": "Presentación institucional",
-      "ruta": "",
-      "visible": true,
-      "tipo": "institucional",
-      "foco": "center",
-      "ajuste": "cover",
-      "segundos": 9,
-      "id": "aime"
-    },
-    {
-      "archivado": false,
       "nombre": "Saludo navideño de AIME 2026",
       "ruta": "/videos/navidad-aime-2026.mp4",
       "visible": true,
@@ -22,6 +11,17 @@
       "ajuste": "cover",
       "segundos": 25,
       "id": "navidad-aime-2026"
+    },
+    {
+      "archivado": false,
+      "nombre": "Presentación institucional",
+      "ruta": "",
+      "visible": true,
+      "tipo": "institucional",
+      "foco": "center",
+      "ajuste": "cover",
+      "segundos": 9,
+      "id": "aime"
     },
     {
       "archivado": false,
