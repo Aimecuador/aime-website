@@ -38,7 +38,7 @@
       "archivado": false,
       "nombre": "Video original de la XI Cumbre",
       "ruta": "/videos/hero-banner.mp4",
-      "visible": true,
+      "visible": false,
       "tipo": "video",
       "foco": "center",
       "ajuste": "cover",
