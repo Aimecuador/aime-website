@@ -1,6 +1,28 @@
 [data-marco-portada] {
   container-type: inline-size;
 }
+
+/* Mantener el saludo horizontal completo incluso en una pantalla vertical. */
+[data-marco-portada]:has(> .portada-saludo)::before {
+  content: '';
+  position: absolute;
+  inset: -45px;
+  background: #082723 url('/images/portada-navidad-2026.jpg') center / cover;
+  filter: blur(32px) brightness(0.5);
+}
+[data-marco-portada] > .portada-saludo:not(:fullscreen) {
+  background-color: transparent;
+}
+@media (max-aspect-ratio: 6/5) {
+  [data-marco-portada] > .portada-saludo:not(:fullscreen) {
+    height: auto;
+    aspect-ratio: 16/9;
+    margin-block: auto;
+  }
+  [data-marco-portada] > .portada-saludo ~ button[aria-label] {
+    top: calc(50% + 28.125cqw + 2rem);
+  }
+}
 @container (max-width: 640px) {
   .portada-titulo {
     font-size: clamp(1.4rem, 9cqw, 2.25rem);

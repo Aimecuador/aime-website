@@ -14,6 +14,17 @@
     },
     {
       "archivado": false,
+      "nombre": "Saludo navideño de AIME 2026",
+      "ruta": "/videos/navidad-aime-2026.mp4",
+      "visible": true,
+      "tipo": "video",
+      "foco": "center",
+      "ajuste": "contain",
+      "segundos": 25,
+      "id": "navidad-aime-2026"
+    },
+    {
+      "archivado": false,
       "nombre": "Únete a AIME",
       "ruta": "",
       "visible": true,

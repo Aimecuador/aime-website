@@ -1,4 +1,6 @@
 import type { Diapositiva } from '@/lib/carrusel'
+import { useRef, useState } from 'react'
+import { Volume2, VolumeX } from 'lucide-react'
 import './portada-diapositiva.css'
 
 function SlideImage() {
@@ -125,9 +127,13 @@ export default function PortadaDiapositiva({
   alTerminar?: () => void
   alFallar?: () => void
 }) {
+  const reproductor = useRef<HTMLVideoElement>(null)
+  const [silenciado, setSilenciado] = useState(true)
+
   if (slide.tipo === 'institucional') return <SlideImage />
   if (slide.tipo === 'afiliacion') return <SlideJoin />
   const src = slide.ruta || undefined
+  const saludo = src === '/videos/navidad-aime-2026.mp4'
   const style = {
     objectFit: slide.ajuste === 'contain' ? 'contain' : 'cover',
     objectPosition: ['center', 'left', 'right', 'top', 'bottom'].includes(
@@ -138,19 +144,48 @@ export default function PortadaDiapositiva({
   } as const
   const clase = 'absolute inset-0 h-full w-full bg-black'
   return slide.tipo === 'video' ? (
-    <video
-      className={clase}
-      src={src}
-      style={style}
-      aria-label={slide.nombre}
-      muted
-      playsInline
-      controls
-      autoPlay={!previa}
-      preload={previa ? 'metadata' : 'auto'}
-      onEnded={alTerminar}
-      onError={alFallar}
-    />
+    <>
+      <video
+        ref={reproductor}
+        className={saludo ? clase + ' portada-saludo' : clase}
+        src={saludo ? src + '?v=campanillas' : src}
+        style={style}
+        aria-label={slide.nombre}
+        poster={saludo ? '/images/portada-navidad-2026.jpg' : undefined}
+        aria-description={
+          saludo
+            ? 'Música instrumental. Esta Navidad pensamos en quienes pasan las fiestas lejos de casa. Gracias a cada socio y a su familia por otro año juntos. Que la luz de estas fiestas los acompañe en cada turno. ¡Feliz Navidad y un próspero Año Nuevo! 2027. Asociación de Ingenieros de Minas del Ecuador.'
+            : undefined
+        }
+        muted={silenciado}
+        onVolumeChange={(event) => setSilenciado(event.currentTarget.muted)}
+        playsInline
+        controls
+        autoPlay={!previa}
+        preload={previa ? 'metadata' : 'auto'}
+        onEnded={alTerminar}
+        onError={alFallar}
+      />
+      {saludo && !previa && (
+        <button
+          type="button"
+          className="absolute left-3 top-4 z-30 inline-flex items-center gap-1.5 rounded-md bg-black/70 px-2 py-2 text-sm text-white hover:bg-black/85 sm:left-auto sm:right-48 sm:px-3"
+          onClick={() => {
+            const video = reproductor.current
+            if (!video) return
+            video.muted = !video.muted
+            if (!video.muted && video.paused) void video.play().catch(() => {})
+          }}
+        >
+          {silenciado ? (
+            <VolumeX size={17} aria-hidden />
+          ) : (
+            <Volume2 size={17} aria-hidden />
+          )}
+          {silenciado ? 'Activar sonido' : 'Silenciar'}
+        </button>
+      )}
+    </>
   ) : (
     <img
       className={clase}
