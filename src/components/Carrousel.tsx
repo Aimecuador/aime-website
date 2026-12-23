@@ -1,12 +1,16 @@
 import type { Diapositiva } from '@/lib/carrusel'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import PortadaDiapositiva from './PortadaDiapositiva'
 
-export default function Carrousel({ diapositivas }: { diapositivas: Diapositiva[] }) {
+export default function Carrousel({
+  diapositivas,
+}: {
+  diapositivas: Diapositiva[]
+}) {
   const [actual, setActual] = useState('')
   const [fallidas, setFallidas] = useState<string[]>([])
   const [pausado, setPausado] = useState(false)
+  const [silenciado, setSilenciado] = useState(false)
   const visibles = diapositivas.filter(
     (slide) => !fallidas.includes(slide.id + slide.ruta),
   )
@@ -16,28 +20,25 @@ export default function Carrousel({ diapositivas }: { diapositivas: Diapositiva[
   )
   const slide = visibles[posicion]
 
-  function mover(paso: number) {
-    setActual(
-      visibles[(posicion + paso + visibles.length) % visibles.length]?.id || '',
-    )
-  }
+  const siguiente = visibles[posicion + 1]?.id ?? visibles[0]?.id
 
   useEffect(() => {
-    if (!slide || slide.tipo === 'video' || visibles.length < 2 || pausado)
+    if (
+      !slide ||
+      !siguiente ||
+      slide.tipo === 'video' ||
+      visibles.length < 2 ||
+      pausado
+    )
       return
     const segundos = Number.isFinite(slide.segundos)
       ? Math.max(3, Math.min(slide.segundos, 60))
       : 9
-    const timer = window.setTimeout(
-      () => setActual(visibles[(posicion + 1) % visibles.length].id),
-      segundos * 1000,
-    )
+    const timer = window.setTimeout(() => setActual(siguiente), segundos * 1000)
     return () => clearTimeout(timer)
-  }, [slide, visibles.length, posicion, diapositivas, pausado])
+  }, [slide, visibles.length, siguiente, pausado])
 
   if (!slide) return <div id="inicio" />
-  const flecha =
-    'absolute top-1/2 z-30 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white hover:bg-black/80'
   return (
     <section
       id="inicio"
@@ -48,37 +49,24 @@ export default function Carrousel({ diapositivas }: { diapositivas: Diapositiva[
       <PortadaDiapositiva
         key={slide.id + slide.ruta}
         slide={slide}
+        pausado={pausado}
+        silenciado={silenciado}
+        alCambiarSilencio={setSilenciado}
+        alCambiarPausa={setPausado}
+        repetir={visibles.length === 1}
         alTerminar={() => {
-          if (!pausado && visibles.length > 1) mover(1)
+          if (siguiente) setActual(siguiente)
         }}
         alFallar={() => setFallidas((prev) => [...prev, slide.id + slide.ruta])}
       />
-      {visibles.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={() => mover(-1)}
-            className={flecha + ' left-3 md:left-12'}
-            aria-label="Anterior"
-          >
-            <ChevronLeft />
-          </button>
-          <button
-            type="button"
-            onClick={() => mover(1)}
-            className={flecha + ' right-3 md:right-12'}
-            aria-label="Siguiente"
-          >
-            <ChevronRight />
-          </button>
-          <button
-            type="button"
-            className="absolute right-4 top-4 z-30 rounded-md bg-black/65 px-3 py-2 text-sm text-white"
-            onClick={() => setPausado(!pausado)}
-          >
-            {pausado ? 'Reanudar rotación' : 'Pausar rotación'}
-          </button>
-        </>
+      {(visibles.length > 1 || slide.tipo === 'video') && (
+        <button
+          type="button"
+          className="absolute right-4 top-4 z-30 rounded-md bg-black/65 px-3 py-2 text-sm text-white"
+          onClick={() => setPausado(!pausado)}
+        >
+          {pausado ? 'Reanudar rotación' : 'Pausar rotación'}
+        </button>
       )}
     </section>
   )
