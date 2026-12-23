@@ -35,7 +35,7 @@
       "id": "afiliacion"
     },
     {
-      "archivado": false,
+      "archivado": true,
       "nombre": "Video original de la XI Cumbre",
       "ruta": "/videos/hero-banner.mp4",
       "visible": false,
