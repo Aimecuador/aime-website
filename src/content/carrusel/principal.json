@@ -19,7 +19,7 @@
       "visible": true,
       "tipo": "video",
       "foco": "center",
-      "ajuste": "contain",
+      "ajuste": "cover",
       "segundos": 25,
       "id": "navidad-aime-2026"
     },
