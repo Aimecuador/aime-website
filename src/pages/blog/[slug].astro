@@ -6,7 +6,8 @@ import { foro360 } from '@/lib/foro360'
 import ButtonLink from '@/components/ui/ButtonLink.astro'
 import { ArrowLeft } from 'lucide-react'
 
-import { leerBlog } from '@/lib/publicaciones'
+import SaludoNavidad from '@/components/SaludoNavidad.astro'
+import { idSaludoNavidad, leerBlog } from '@/lib/publicaciones'
 export async function getStaticPaths() {
   const articulos = await leerBlog()
   return articulos.map((post, i) => ({
@@ -15,9 +16,18 @@ export async function getStaticPaths() {
   }))
 }
 const { post, prevPost, nextPost } = Astro.props
+const esSaludo = post.id === idSaludoNavidad
 ---
 
-<Layout title={`${post.titulo} | AIME`} description={post.titulo}>
+<Layout
+  title={`${post.titulo} | AIME`}
+  description={(esSaludo && post.resumen) || post.titulo}
+  image={esSaludo ? post.imagenTarjeta || post.imagen || undefined : undefined}
+  canonical={esSaludo
+    ? `https://www.aimecuador.org/blog/${post.id}/`
+    : undefined}
+  tipo={esSaludo ? 'article' : 'website'}
+>
   <main class="container mx-auto py-12">
     <div class="mb-8">
       <ButtonLink href="/blog" variant="ghost" class="group">
@@ -31,6 +41,8 @@ const { post, prevPost, nextPost } = Astro.props
     {
       post.id === foro360.id ? (
         <CronicaForo post={post} />
+      ) : esSaludo ? (
+        <SaludoNavidad post={post} detalle />
       ) : (
         <ArticuloBlog
           titulo={post.titulo}
@@ -38,6 +50,9 @@ const { post, prevPost, nextPost } = Astro.props
           autor={post.autor || 'Equipo AIME'}
           categorias={post.categorias || ''}
           imagen={post.imagen}
+          video={post.video}
+          subtitulo={post.subtitulo}
+          firma={post.firma}
           resumen={post.resumen || undefined}
           contenido={post.contenido || undefined}
         />

@@ -14,6 +14,7 @@ function coleccion<T extends z.ZodTypeAny>(nombre: string, schema: T) {
 export const collections = {
   eventos: coleccion('eventos', eventos),
   blog: coleccion('blog', blog),
+  navidad: coleccion('navidad', secciones.navidad),
   carrusel: coleccion('carrusel', carrusel),
   mineria: coleccion('mineria', secciones.mineria),
   contacto: coleccion('contacto', secciones.contacto),

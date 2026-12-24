@@ -1,0 +1,316 @@
+---
+interface Props {
+  destino: string
+}
+const { destino } = Astro.props
+---
+
+<dialog
+  id="telon-navidad"
+  aria-labelledby="titulo-telon"
+  aria-describedby="intro-telon"
+>
+  <div class="escena">
+    <div class="marca">
+      <img
+        src="/favicon/web-app-manifest-192x192.png"
+        alt=""
+        width="52"
+        height="52"
+      />
+      AIME
+    </div>
+    <div class="institucion">Asociación de Ingenieros de Minas del Ecuador</div>
+    <img
+      class="arbol"
+      src="/images/navidad-2026-arbol.svg"
+      alt=""
+      width="440"
+      height="400"
+    />
+    <h2 id="titulo-telon">¡Feliz Navidad!</h2>
+    <p id="intro-telon">
+      Un saludo del Directorio a la comunidad minera del Ecuador.
+    </p>
+    <a href={destino} autofocus
+      >Ver mensaje navideño <span aria-hidden="true">→</span></a
+    >
+    <button type="button">Ir al inicio</button>
+  </div>
+</dialog>
+
+<script is:inline data-astro-rerun>
+  ;(() => {
+    const telon = document.getElementById('telon-navidad')
+    if (!telon || telon.open || typeof telon.showModal !== 'function') return
+    const clave = 'aime:navidad-2026:visto'
+    // Fallar en abierto si el navegador no admite el almacenamiento de sesión.
+    try {
+      if (sessionStorage.getItem(clave)) return
+    } catch {
+      return
+    }
+
+    const enlace = telon.querySelector('a')
+    const inicio = telon.querySelector('button')
+    let saliendo = false
+    function abrir(destino) {
+      if (saliendo) return
+      saliendo = true
+      const terminar = () => {
+        if (destino) window.location.assign(destino)
+        else telon.close()
+      }
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !telon.animate
+      ) {
+        terminar()
+        return
+      }
+      const movimiento = telon.animate(
+        [{ transform: 'translateY(0)' }, { transform: 'translateY(-101%)' }],
+        {
+          duration: 680,
+          easing: 'cubic-bezier(.76,0,.24,1)',
+          fill: 'forwards',
+        },
+      )
+      movimiento.finished.then(terminar, () => telon.close())
+    }
+
+    inicio.addEventListener('click', () => abrir())
+    telon.addEventListener('cancel', (event) => {
+      event.preventDefault()
+      abrir()
+    })
+    enlace.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+        return
+      event.preventDefault()
+      abrir(enlace.href)
+    })
+    // También al restaurar una página de la caché de navegación del navegador.
+    const cerrar = () => telon.close()
+    telon.addEventListener(
+      'close',
+      () => {
+        window.removeEventListener('pagehide', cerrar)
+        document.removeEventListener('astro:before-swap', cerrar)
+      },
+      { once: true },
+    )
+    try {
+      telon.showModal()
+      sessionStorage.setItem(clave, '1')
+      window.addEventListener('pagehide', cerrar, { once: true })
+      document.addEventListener('astro:before-swap', cerrar, { once: true })
+      document.dispatchEvent(new Event('aime:telon-abierto'))
+    } catch {
+      if (telon.open) telon.close()
+    }
+  })()
+</script>
+
+<style>
+  :global(html:has(#telon-navidad[open])),
+  :global(body:has(#telon-navidad[open])) {
+    overflow: hidden;
+    overscroll-behavior: none;
+    scrollbar-gutter: auto;
+  }
+  dialog:not([open]) {
+    display: none;
+  }
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: #faf7f0;
+    background: #0e100e;
+    font:
+      400 16px/1.5 Barlow,
+      Arial,
+      sans-serif;
+  }
+  dialog::backdrop {
+    background: transparent;
+  }
+  .escena {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: clamp(18px, 3svh, 42px) 18px;
+    text-align: center;
+    background:
+      url('/images/navidad-2026-estrellas.svg') center / 100% 100% no-repeat,
+      radial-gradient(
+        ellipse at 50% 37%,
+        #524127 0,
+        #28261d 32%,
+        #181914 60%,
+        #0e100e 100%
+      );
+  }
+  .escena::before,
+  .escena::after {
+    content: '';
+    position: absolute;
+    inset: 0 65% 0 0;
+    background: repeating-linear-gradient(
+      94deg,
+      #0007 0%,
+      #ffdda009 8%,
+      #0004 15%,
+      #0008 21%
+    );
+    mask-image: linear-gradient(to right, black, transparent);
+    z-index: -1;
+  }
+  .escena::after {
+    transform: scaleX(-1);
+    inset: 0 0 0 65%;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 0.32em;
+    font-weight: 800;
+    font-size: clamp(25px, 3.6svh, 38px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .marca img {
+    width: 1.38em;
+    height: 1.38em;
+    border-radius: 50%;
+    background: white;
+  }
+  .marca::before,
+  .marca::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: #eab65e;
+    margin: 0 6px;
+  }
+  .institucion {
+    font-weight: 500;
+    font-size: clamp(11px, 1.65svh, 15px);
+    letter-spacing: 0.025em;
+    margin-top: 6px;
+    color: #e4dccb;
+  }
+  .arbol {
+    height: clamp(205px, 43svh, 490px);
+    width: min(100%, 530px);
+    object-fit: contain;
+  }
+  h2 {
+    font:
+      800 clamp(38px, min(8svh, 10.7vw), 86px) / 0.98 Barlow,
+      Arial,
+      sans-serif;
+    letter-spacing: -0.045em;
+    margin: 0 0 10px;
+    color: #faf7f0;
+  }
+  p {
+    color: #f1dfbf;
+    font-size: clamp(17px, 2.65svh, 26px);
+    line-height: 1.23;
+    font-weight: 500;
+    max-width: 32ch;
+    text-wrap: balance;
+    margin: 0 auto 3.3svh;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 15px 26px;
+    font:
+      700 18px/1.3 Barlow,
+      Arial,
+      sans-serif;
+    border-radius: 5px;
+    background: #f5a91c;
+    color: #211a10;
+    box-shadow: 0 5px 32px #f5a91c20;
+  }
+  a:hover {
+    background: #ffbd40;
+  }
+  button {
+    color: #e5ddce;
+    padding: 12px 16px;
+    margin-top: 5px;
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: #aa9678;
+  }
+  button:hover {
+    color: white;
+  }
+  :is(a, button):focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+  }
+  @media (max-width: 600px) {
+    .arbol {
+      height: min(41svh, 94vw);
+    }
+    p {
+      max-width: 25ch;
+    }
+    .institucion {
+      font-size: 12px;
+    }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .escena {
+      display: grid;
+      grid-template-columns: 36% 60%;
+      justify-items: center;
+      align-content: center;
+      padding: 12px;
+    }
+    .arbol {
+      grid-area: 1 / 1 / 7 / 2;
+      height: min(78svh, 34vw);
+    }
+    .institucion {
+      margin: 4px 0 12px;
+    }
+    h2 {
+      font-size: clamp(29px, 6vw, 44px);
+    }
+    p {
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    a {
+      padding: 11px 18px;
+      font-size: 16px;
+    }
+    button {
+      margin: 0;
+      padding: 8px 12px;
+    }
+  }
+</style>

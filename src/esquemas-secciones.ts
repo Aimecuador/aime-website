@@ -7,6 +7,10 @@ function seccion<T extends z.ZodRawShape>(id: string, campos: T) {
 }
 
 export const secciones = {
+  navidad: seccion('navidad', {
+    telonNavidadActivo: z.boolean(),
+    publicacionNavidadDestacada: z.boolean(),
+  }),
   mineria: seccion('mineria', {
     titulo: z.string().trim().min(1),
     intro: z.string().trim().min(1),

@@ -274,6 +274,23 @@ collections:
         label: Texto del artículo
         widget: text
         required: false
+      - name: subtitulo
+        label: Subtítulo
+        widget: string
+        required: false
+      - name: firma
+        label: Firma del comunicado
+        widget: text
+        required: false
+      - name: video
+        label: Video del artículo
+        widget: file
+        required: false
+        choose_url: false
+        hint: MP4 o WebM. Se reproduce al pulsar. Usa la foto del artículo como miniatura.
+        media_library:
+          config:
+            max_file_size: 52428800
       - name: autor
         label: Autor
         widget: string
@@ -338,6 +355,34 @@ collections:
       - label: Ocultos
         field: oculto
         pattern: 'true'
+  - name: navidad
+    label: Navidad 2026
+    delete: false
+    files:
+      - name: navidad
+        label: Navidad en la portada
+        file: src/content/navidad/principal.json
+        editor:
+          preview: false
+        fields:
+          - name: id
+            label: Registro
+            widget: hidden
+            default: navidad
+          - name: contenido
+            label: Visibilidad en la página principal
+            widget: object
+            fields:
+              - name: telonNavidadActivo
+                label: Mostrar el telón de bienvenida
+                widget: boolean
+                default: false
+                hint: Aparece una vez por sesión. Desactivarlo conserva el destacado y el artículo.
+              - name: publicacionNavidadDestacada
+                label: Destacar el saludo debajo del carrusel
+                widget: boolean
+                default: false
+                hint: Puedes retirar el destacado sin borrar la publicación del blog.
   - name: carrusel
     label: Carrusel de portada
     delete: false

@@ -2,12 +2,16 @@
 import Agenda from '@/components/eventos/Agenda'
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
+import TelonNavidad from '@/components/TelonNavidad.astro'
+import SaludoNavidad from '@/components/SaludoNavidad.astro'
 import EspecialAime from '@/components/EspecialAime.astro'
 import { Image } from 'astro:assets'
 import { Organizaciones } from '@/components/sections/ContenidoListas'
 import FacebookNoticias from '@/components/sections/FacebookNoticias'
 
-import { leerSeccion, leerEventos } from '@/lib/publicaciones'
+import { idSaludoNavidad, leerBlog, leerSeccion, leerEventos } from '@/lib/publicaciones'
+const saludo = (await leerBlog()).find((post) => post.id === idSaludoNavidad)
+const navidad = await leerSeccion('navidad')
 const destacados = (await leerEventos()).filter(e => !e.historico && e.destacado).slice(0, 1)
 const institucion = await leerSeccion('institucion')
 const aliados = await leerSeccion('aliados')
@@ -17,7 +21,9 @@ const aliados = await leerSeccion('aliados')
   title="AIME - Asociación de Ingenieros de Minas del Ecuador"
   description="Somos una organización técnica científica que agrupa a profesionales de la industria minera ecuatoriana, con reconocimiento a nivel nacional e internacional. ¡Forjemos juntos un futuro exitoso!"
 >
+  {saludo && navidad.telonNavidadActivo && <TelonNavidad destino={`/blog/${saludo.id}/`} />}
   <Hero />
+  {saludo && navidad.publicacionNavidadDestacada && <SaludoNavidad post={saludo} />}
   <EspecialAime />
 
   <section class="py-16">

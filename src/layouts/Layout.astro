@@ -21,6 +21,7 @@ interface Props {
   description: string
   image?: string
   canonical?: string
+  tipo?: 'article' | 'website'
 }
 
 const defaultTitle = 'AIME - Asociación de Ingenieros de Minas del Ecuador'
@@ -31,6 +32,7 @@ const {
   description,
   image = defaultImage,
   canonical,
+  tipo = 'website',
 } = Astro.props
 ---
 
@@ -87,7 +89,7 @@ const {
       property="og:url"
       content={canonical || 'https://www.aimecuador.org/'}
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={tipo} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />

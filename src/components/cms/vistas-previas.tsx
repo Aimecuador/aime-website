@@ -159,12 +159,16 @@ function iniciarEditor() {
     autor: string
     categorias: string
     imagen?: string
+    subtitulo?: string
+    firma?: string
+    video?: string
     resumen?: string
     contenido?: string
   }>('blog', (p, asset) => (
     <ArticuloBlog
       {...p}
       imagen={asset(p.imagen)}
+      video={asset(p.video)}
       fecha={
         p.publicada
           ? new Date(p.publicada).toLocaleDateString('es-EC', {

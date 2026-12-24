@@ -10,6 +10,9 @@ export default function Carrousel({
   const [actual, setActual] = useState('')
   const [fallidas, setFallidas] = useState<string[]>([])
   const [pausado, setPausado] = useState(false)
+  // El vídeo no debe arrancar antes de saber si el telón está abierto.
+  const [telonAbierto, setTelonAbierto] = useState(true)
+  const detenido = pausado || telonAbierto
   const [silenciado, setSilenciado] = useState(false)
   const visibles = diapositivas.filter(
     (slide) => !fallidas.includes(slide.id + slide.ruta),
@@ -23,12 +26,41 @@ export default function Carrousel({
   const siguiente = visibles[posicion + 1]?.id ?? visibles[0]?.id
 
   useEffect(() => {
+    const consultarTelon = () =>
+      setTelonAbierto(!!document.querySelector('#telon-navidad[open]'))
+    const alReproducir = (e: Event) => {
+      if (
+        e.target instanceof HTMLVideoElement &&
+        e.target.matches('[data-video-blog]')
+      )
+        setPausado(true)
+    }
+    consultarTelon()
+    document.addEventListener('aime:telon-abierto', consultarTelon)
+    document.addEventListener('close', consultarTelon, true)
+    document.addEventListener('play', alReproducir, true)
+    return () => {
+      document.removeEventListener('aime:telon-abierto', consultarTelon)
+      document.removeEventListener('close', consultarTelon, true)
+      document.removeEventListener('play', alReproducir, true)
+    }
+  }, [])
+
+  function alternarPausa() {
+    if (pausado)
+      document
+        .querySelectorAll<HTMLVideoElement>('video[data-video-blog]')
+        .forEach((v) => v.pause())
+    setPausado(!pausado)
+  }
+
+  useEffect(() => {
     if (
       !slide ||
       !siguiente ||
       slide.tipo === 'video' ||
       visibles.length < 2 ||
-      pausado
+      detenido
     )
       return
     const segundos = Number.isFinite(slide.segundos)
@@ -36,7 +68,7 @@ export default function Carrousel({
       : 9
     const timer = window.setTimeout(() => setActual(siguiente), segundos * 1000)
     return () => clearTimeout(timer)
-  }, [slide, visibles.length, siguiente, pausado])
+  }, [slide, visibles.length, siguiente, detenido])
 
   if (!slide) return <div id="inicio" />
   return (
@@ -49,7 +81,7 @@ export default function Carrousel({
       <PortadaDiapositiva
         key={slide.id + slide.ruta}
         slide={slide}
-        pausado={pausado}
+        pausado={detenido}
         silenciado={silenciado}
         alCambiarSilencio={setSilenciado}
         alCambiarPausa={setPausado}
@@ -63,7 +95,7 @@ export default function Carrousel({
         <button
           type="button"
           className="absolute right-4 top-4 z-30 rounded-md bg-black/65 px-3 py-2 text-sm text-white"
-          onClick={() => setPausado(!pausado)}
+          onClick={alternarPausa}
         >
           {pausado ? 'Reanudar rotación' : 'Pausar rotación'}
         </button>

@@ -69,6 +69,9 @@ export const blog = z
   .object({
     id: identificador,
     titulo: z.string().trim().min(1).max(160),
+    subtitulo: opcional(z.string().max(240)),
+    firma: opcional(z.string().max(320)),
+    video: opcional(video),
     resumen: opcional(z.string().max(320)),
     contenido: opcional(z.string().max(12000)),
     autor: opcional(z.string().max(120)),

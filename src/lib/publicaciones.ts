@@ -16,6 +16,7 @@ function vigente(item: Ventana, instante: number) {
 }
 
 type Seccion =
+  | 'navidad'
   | 'contacto'
   | 'mineria'
   | 'institucion'
@@ -84,6 +85,9 @@ export async function leerEventos(instante = ahora ?? Date.now()) {
       )
     })
 }
+export const idSaludoNavidad = 'saludo-navidad-aime-2026'
+export type PublicacionBlog = Awaited<ReturnType<typeof leerBlog>>[number]
+
 export async function leerBlog(instante = ahora ?? Date.now()) {
   const registros = await getCollection('blog')
   return registros
