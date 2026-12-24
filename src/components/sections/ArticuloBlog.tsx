@@ -1,4 +1,5 @@
 import { Calendar, Tag, User } from 'lucide-react'
+import VideoBlog from '../VideoBlog'
 
 export function ArticuloBlog({
   titulo,
@@ -6,6 +7,9 @@ export function ArticuloBlog({
   autor,
   categorias,
   imagen,
+  video,
+  subtitulo,
+  firma,
   resumen,
   contenido,
 }: {
@@ -14,6 +18,9 @@ export function ArticuloBlog({
   autor: string
   categorias: string
   imagen?: string | null
+  video?: string | null
+  subtitulo?: string | null
+  firma?: string | null
   resumen?: string
   contenido?: string
 }) {
@@ -40,27 +47,37 @@ export function ArticuloBlog({
           )}
         </div>
       </header>
-      {imagen && (
-        <div className="mb-8">
-          <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-lg pt-5 shadow-md">
-            <img
-              src={imagen}
-              alt={titulo}
-              width={1200}
-              height={800}
-              className="h-auto w-full object-contain"
-            />
-          </div>
+      {video ? (
+        <div className="mx-auto mb-8 max-w-sm">
+          <VideoBlog src={video} poster={imagen} titulo={titulo} />
         </div>
+      ) : (
+        imagen && (
+          <div className="mb-8">
+            <div className="relative mx-auto w-full max-w-4xl overflow-hidden rounded-lg pt-5 shadow-md">
+              <img
+                src={imagen}
+                alt={titulo}
+                width={1200}
+                height={800}
+                className="h-auto w-full object-contain"
+              />
+            </div>
+          </div>
+        )
       )}
-      {(resumen || contenido) && (
+      {(resumen || contenido || subtitulo || firma) && (
         <div className="mx-auto max-w-3xl space-y-5 break-words leading-relaxed">
+          {subtitulo && <h2 className="text-xl font-bold">{subtitulo}</h2>}
           {resumen && <p className="text-lg font-semibold">{resumen}</p>}
           {contenido?.split(/\n\s*\n/).map((parrafo, index) => (
             <p key={index} className="whitespace-pre-line">
               {parrafo}
             </p>
           ))}
+          {firma && (
+            <p className="whitespace-pre-line font-semibold">{firma}</p>
+          )}
         </div>
       )}
     </article>

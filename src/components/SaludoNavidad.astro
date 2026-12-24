@@ -1,0 +1,259 @@
+---
+import type { PublicacionBlog } from '@/lib/publicaciones'
+import VideoBlog from './VideoBlog'
+
+interface Props {
+  post: PublicacionBlog
+  detalle?: boolean
+}
+
+const { post, detalle = false } = Astro.props
+const Titulo = detalle ? 'h1' : 'h2'
+const destacado = 'nuestra gente'
+const resaltar = post.titulo.endsWith(destacado)
+const fecha = new Intl.DateTimeFormat('es-EC', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'America/Guayaquil',
+})
+  .format(new Date(post.publicada))
+  .replace('.', '')
+  .toUpperCase()
+const [directorio, ...institucion] = post.firma?.split('\n') ?? []
+const parrafos = post.contenido?.split(/\n\s*\n/) ?? []
+---
+
+<article class:list={['saludo', { detalle }]} aria-labelledby="titulo-saludo">
+  <div class:list={['columnas', { 'sin-media': !post.video && !post.imagen }]}>
+    <header>
+      <p class="etiqueta">
+        BLOG AIME &nbsp; / &nbsp; <time datetime={post.publicada}>{fecha}</time>
+      </p>
+      <Titulo id="titulo-saludo">
+        {resaltar ? post.titulo.slice(0, -destacado.length) : post.titulo}{
+          resaltar && <span>{destacado}</span>
+        }
+      </Titulo>
+      {
+        detalle && (
+          <p class="autor">
+            {[post.autor, post.categorias].filter(Boolean).join(' · ')}
+          </p>
+        )
+      }
+    </header>
+    {
+      (post.video || post.imagen) && (
+        <div class="video">
+          {post.video ? (
+            <VideoBlog
+              client:visible
+              src={post.video}
+              poster={post.imagen}
+              titulo={post.titulo}
+            />
+          ) : (
+            <img
+              src={post.imagen!}
+              alt={post.titulo}
+              loading="lazy"
+              class="rounded-lg"
+            />
+          )}
+        </div>
+      )
+    }
+    <div class="texto">
+      {post.subtitulo && <p class="subtitulo">{post.subtitulo}</p>}
+      {parrafos.map((parrafo) => <p>{parrafo}</p>)}
+      {
+        directorio && (
+          <p class="firma">
+            <strong>{directorio}</strong>
+            {institucion.join('\n')}
+          </p>
+        )
+      }
+      {
+        !detalle && (
+          <a href={'/blog/' + post.id + '/'}>
+            Ver publicación en el blog <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .saludo {
+    font-family: Barlow, Arial, sans-serif;
+    color: #201d1a;
+    background: #faf7f0;
+    border-bottom: 1px solid #e6e0d6;
+    padding: clamp(42px, 5vw, 83px) 0;
+  }
+  .columnas {
+    max-width: 1280px;
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 57fr) minmax(0, 38fr);
+    align-items: center;
+    column-gap: 5%;
+    overflow-wrap: anywhere;
+  }
+  header {
+    align-self: end;
+  }
+  .etiqueta {
+    display: flex;
+    align-items: center;
+    color: #80510b;
+    font-size: clamp(0.73rem, 1.07vw, 0.95rem);
+    font-weight: 700;
+    letter-spacing: 0.106em;
+    line-height: 1.4;
+  }
+  .etiqueta::before {
+    content: '';
+    width: 32px;
+    height: 3px;
+    background: #efa91f;
+    margin-right: 13px;
+  }
+  #titulo-saludo {
+    font-family: inherit;
+    margin: 0.31em auto 0;
+    font-weight: 800;
+    font-size: clamp(40px, 4.56vw, 66px);
+    letter-spacing: -0.046em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  #titulo-saludo span {
+    color: #ac6502;
+    white-space: nowrap;
+  }
+  .video {
+    grid-area: 1 / 2 / 3 / 3;
+    justify-self: center;
+    width: min(100%, clamp(308px, 46svh, 420px));
+  }
+  .texto {
+    align-self: start;
+    color: #48413b;
+    font-size: clamp(17px, 1.44vw, 21px);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  .texto p {
+    margin: 0.85em 0 0;
+    white-space: pre-line;
+  }
+  .texto .subtitulo {
+    color: #80510b;
+    font-size: 1.14em;
+    font-weight: 600;
+    line-height: 1.24;
+  }
+  .texto p:nth-last-child(1 of p:not(.firma)) {
+    font-weight: 700;
+    color: #201d1a;
+  }
+  .firma {
+    line-height: 1.3;
+  }
+  .firma strong {
+    display: block;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.63em;
+    font:
+      700 17px/1.3 Barlow,
+      Arial,
+      sans-serif;
+    text-decoration: none;
+    margin-top: 1.5em;
+    padding: 0.85em 1.33em;
+    background: #f5a91c;
+    border-radius: 5px;
+    color: #211a10;
+  }
+  a span {
+    font:
+      1.18em Arial,
+      sans-serif;
+  }
+  a:hover {
+    background: #ffbd40;
+  }
+  .detalle {
+    background: white;
+    border: 0;
+    padding: 0;
+  }
+  .detalle .columnas {
+    width: 100%;
+    max-width: 1120px;
+    grid-template-columns: minmax(0, 34fr) minmax(0, 60fr);
+    column-gap: 6%;
+  }
+  .detalle header {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .detalle .etiqueta {
+    justify-content: center;
+  }
+  .detalle #titulo-saludo {
+    max-width: 28ch;
+    font-size: clamp(36px, 4vw, 56px);
+  }
+  .autor {
+    margin-top: 16px;
+    color: #645b53;
+  }
+  .detalle .video {
+    grid-area: 2 / 1 / 3 / 2;
+    align-self: start;
+  }
+  .detalle .texto p:first-child {
+    margin-top: 0;
+  }
+  .columnas.sin-media {
+    grid-template-columns: 1fr;
+    max-width: 800px;
+  }
+  @media (max-width: 900px) {
+    .columnas,
+    .detalle .columnas {
+      display: flex;
+      flex-direction: column;
+      max-width: 660px;
+      gap: 26px;
+    }
+    header,
+    .detalle header {
+      width: 100%;
+      margin-bottom: 0;
+    }
+    #titulo-saludo,
+    .detalle #titulo-saludo {
+      font-size: clamp(35px, 10.5vw, 60px);
+    }
+    .video,
+    .detalle .video {
+      width: min(100%, 320px);
+      align-self: center;
+    }
+    .texto p:first-child {
+      margin-top: 0;
+    }
+  }
+</style>
